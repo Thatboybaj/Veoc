@@ -1,0 +1,49 @@
+import { Hero } from "@/components/sections/Hero";
+import { Intro } from "@/components/sections/Intro";
+import { Works } from "@/components/sections/Works";
+import { Capabilities } from "@/components/sections/Capabilities";
+import { Vision } from "@/components/sections/Vision";
+import { Stack } from "@/components/sections/Stack";
+import { Experiences } from "@/components/sections/Experiences";
+import { Showreel } from "@/components/sections/Showreel";
+import { Process } from "@/components/sections/Process";
+import { Collective } from "@/components/sections/Collective";
+import { Pricing } from "@/components/sections/Pricing";
+import { Faq } from "@/components/sections/Faq";
+import { Insights } from "@/components/sections/Insights";
+
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <Intro />
+
+      {/* Light "Works" sheet rounds off over the dark capabilities block */}
+      <section className="bg-ink">
+        <Works />
+        <Capabilities />
+        <Vision />
+        <Stack />
+      </section>
+
+      <Experiences />
+      <Showreel />
+
+      <section className="bg-paper">
+        <div className="flex flex-col gap-[160px] rounded-b-2xl bg-ink px-gutter pt-[150px] pb-[130px] text-paper lg:gap-[250px] lg:pt-[250px] lg:pb-[200px]">
+          <Process />
+          <Collective />
+        </div>
+      </section>
+
+      <Pricing />
+
+      <section className="rounded-b-2xl bg-paper px-(--frame) pb-(--frame)">
+        <div className="flex flex-col gap-[110px] overflow-hidden rounded-2xl bg-surface px-gutter py-3 lg:gap-[180px]">
+          <Faq />
+          <Insights />
+        </div>
+      </section>
+    </>
+  );
+}

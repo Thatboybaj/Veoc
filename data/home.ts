@@ -1,0 +1,352 @@
+import { media } from "./site";
+
+/*
+ * Content note: Veoc Tech copy. Anything marked PLACEHOLDER is a figure, price,
+ * name or contact detail that was not supplied and must be confirmed.
+ * Image files are still the template's; see IMAGERY.md for replacements.
+ */
+export const hero = {
+  titleMuted: "Websites that convert.",
+  title: "Products that retain.",
+  body: "Design engineering for SaaS and software teams: audits, conversion, SEO and AEO, shipped by one team.",
+  cta: { label: "Book an Audit", href: "/contact" },
+  background: media("veoc-hero-dark-b.jpg"),
+  product: {
+    title: "Website Audit",
+    meta: "// Conversion + traffic",
+    href: "/audit",
+    video: media("2WO0ZC7yTbYNkxdTbPKkcOs30s.mp4"),
+    videoLabel: "Website audit preview",
+    backdrop: media("veoc-hero-card.jpg"),
+  },
+  trust: "For live software companies that want more from the website and product they already have.",
+};
+
+/** What we do, shown as a text ticker under the hero (replaces the template's client logos). */
+export const heroTags = [
+  "Website audits",
+  "Conversion optimization",
+  "SEO",
+  "AEO",
+  "Retention UI/UX",
+  "Design engineering",
+  "Internal tools",
+  "Competitive analysis",
+  "Product rollouts",
+];
+
+export const intro = {
+  /** Lit on scroll, letter by letter. `litUntil` characters start lit. */
+  statement:
+    "Audit the site, sharpen the message, ship the fix. We turn the traffic you already have into pipeline, then go and earn more of it.",
+  litUntil: 14,
+  body: "One collaborative team of design engineers, AI engineers and technical project managers, working from a GTM engineering point of view.",
+  revenue: {
+    prefix: "",
+    value: 3,
+    suffix: "",
+    caption: "Levers we work on for every client: conversion, traffic and retention.",
+  },
+  agents: {
+    count: "4",
+    label: "disciplines, one team",
+    avatars: [
+      media("veoc-team-de.jpg"),
+      media("veoc-team-gtm.jpg"),
+      media("veoc-team-tpm.jpg"),
+      media("veoc-team-brand.jpg"),
+    ],
+  },
+  speed: { value: 2, suffix: "", caption: "Ways to work with us: retainer or one-off." },
+  inference: {
+    title: "Continuous testing",
+    caption: "Customer feedback becomes website updates on a regular cadence.",
+  },
+  quote: {
+    text: "A website is a product. We treat it like one: audited, measured and shipped on a schedule.",
+    author: "How we work at Veoc Tech",
+  },
+};
+
+export const capabilities = {
+  label: "Capabilities",
+  body: "We close the gap between what your product does and what your website and interface actually communicate.",
+  title: "Design engineering for conversion, demand and retention.",
+  cta: { label: "Book an Audit", href: "/contact" },
+  grid: media("qWpzthqQ4FGQWP39IeKgah1OP8.png"),
+  items: [
+    {
+      index: "001",
+      title: "Website Audits & Conversion Engineering",
+      body: "A detailed audit of your site, then the design and build work that fixes it: clearer pages, faster paths to signup, tests that prove the change.",
+      art: media("veoc-cap-audit.png"),
+    },
+    {
+      index: "002",
+      title: "SEO & AEO Demand Generation",
+      body: "Technical SEO, content structure and answer engine optimization so buyers find you in search results and in AI answers.",
+      art: media("veoc-cap-search.png"),
+    },
+    {
+      index: "003",
+      title: "Retention UI/UX & Product Engineering",
+      body: "UX audits, UI reworks, new features, internal tools and custom solutions for products that are already live.",
+      art: media("veoc-cap-product.png"),
+    },
+  ],
+};
+
+export const vision = {
+  label: "Our Vision",
+  founder: {
+    name: "Olayinka Adeyefa",
+    role: "Founding team · CEO & Design Engineering Lead",
+    photo: media("team/olayinka-founder.webp"),
+  },
+  statement:
+    "We believe your website should be your best-performing salesperson, and your product interface the reason customers stay.",
+  litUntil: 0,
+  body: "Most software companies do not need a new website. They need the one they have to say the right thing, load fast, rank, and get out of the buyer’s way. That is engineering work as much as design work, so we do both.",
+};
+
+export const stack = {
+  note: "Built for search engines and answer engines. We structure your site so people and AI models can both find it, understand it and cite it.",
+  cta: { label: "Website Audit", href: "/audit" },
+  models: [
+    media("SMyO8DDP1JPIhoq2Ak1dNFDpGIo.png"),
+    media("ss2Osfd5P1AGF1NpgQhGgyGabA.png"),
+    media("fQ71Xa5nLv0lmW62RjPI68rMDcU.png"),
+    media("Yhx5rRmY8EDv8iMIG0L554Xx3k.png"),
+  ],
+  modelsLabel: "Answer engines we optimize for",
+  features: [
+    { icon: "lens", text: "Detailed audits of pages, funnels, speed and messaging." },
+    { icon: "orbit", text: "SWOT-based competitive analysis to find new angles." },
+    { icon: "equalizer", text: "Regular experiments, measured against a baseline." },
+    { icon: "languages", text: "Structured content that search and AI answers can cite." },
+  ] as const,
+  /** Scrolling glyphs in the fourth icon */
+  languages: ["SEO", "AEO", "CRO", "UX", "UI", "GTM", "SWOT", "A/B"],
+};
+
+/*
+ * These are composite problem statements, not client testimonials, and the
+ * section copy says so. Swap for real quotes (with permission) when available.
+ */
+export const experiences = {
+  title: "Experiences",
+  body: "What software teams tell us on a first call. These are composites of the problems we are hired to fix, not client quotes.",
+  href: "/contact",
+  listLabel: "What teams tell us",
+  items: [
+    {
+      tag: "Conversion",
+      quote: "We get the traffic. The demo form still converts under one percent and nobody can say why.",
+      name: "Head of Growth",
+      role: "B2B SaaS",
+    },
+    {
+      tag: "Search + AEO",
+      quote: "Competitors show up in AI answers for our own category. We are not mentioned at all.",
+      name: "Marketing Lead",
+      role: "Developer tools",
+    },
+    {
+      tag: "Retention",
+      quote: "People sign up, poke around for a week and leave. The product is good. The interface hides it.",
+      name: "Product Lead",
+      role: "Vertical SaaS",
+    },
+    {
+      tag: "Rollouts",
+      quote: "We ship features every month, and the website still describes the product we had two years ago.",
+      name: "Founder",
+      role: "Seed-stage software",
+    },
+  ],
+};
+
+export const showreel = {
+  body: "A short walkthrough of how an audit turns into a prioritized roadmap, and how that roadmap turns into shipped pages.",
+  duration: "2mins watch",
+  title: "Conversion by Design.",
+  poster: media("veoc-showreel.jpg"),
+  /** PLACEHOLDER: template clip. Replace with a Veoc Tech walkthrough video. */
+  video: media("2WO0ZC7yTbYNkxdTbPKkcOs30s.mp4"),
+};
+
+export const process = {
+  label: "Our Process",
+  title: "From audit to shipped update. A loop we run again and again.",
+  art: media("veoc-process.png"),
+  grid: media("QRyW2z7jtn8Iu8Ohz7dYmwxFJo.png"),
+  steps: [
+    {
+      title: "Detailed Website & UX Audit",
+      tag: "Audit",
+      body: "We go through your site and product page by page: messaging, funnels, speed, technical SEO, answer engine visibility and analytics. You get a prioritized list of what is costing you conversions and traffic, with the evidence behind each item.",
+    },
+    {
+      title: "Competitive SWOT & Positioning",
+      tag: "Position",
+      body: "We map your market with a SWOT-based competitive framework, looking at how rivals communicate, where they are weak and which angles nobody owns yet. That gives us new messages worth testing and a clear story for upcoming launches.",
+    },
+    {
+      title: "Design Engineering Sprints",
+      tag: "Build",
+      body: "Design engineers design and ship in the same motion: landing pages, UI reworks, new features, internal tools. Technical project managers keep scope tight and releases predictable, and brand design keeps every surface consistent.",
+    },
+    {
+      title: "Measure, Learn, Update",
+      tag: "Iterate",
+      body: "Every change is measured against a baseline. Customer feedback and test results flow back into the roadmap, and the website gets updated on a regular basis instead of once every two years.",
+    },
+  ],
+  note: "We don’t hand over a deck and leave. The same team that finds the problems designs the fixes, ships them and reports on what changed.",
+  cta: { label: "Start with an Audit", href: "/contact" },
+};
+
+export const collective = {
+  title:
+    "We are a collaborative team of design engineers, AI engineers and technical project managers.",
+  body: "Led by a design engineer, with brand design and a GTM engineering point of view running through every engagement.",
+  cta: { label: "Our Story", href: "/about" },
+};
+
+/*
+ * Team cards. The three role cards describe the role and use renders;
+ * PLACEHOLDER: add names and portraits when you want people there.
+ */
+export const team = [
+  {
+    name: "Olayinka Adeyefa",
+    role: "CEO & Design Engineering Lead",
+    photo: media("team/olayinka-adeyefa.webp"),
+    alt: "Portrait of Olayinka Adeyefa",
+    quote:
+      "We bring design engineers, AI engineers and technical project managers together as one team, so software companies get more out of the websites and products they already have.",
+  },
+  {
+    name: "AI Engineer",
+    role: "Automation, agents and AEO",
+    photo: media("veoc-team-gtm.jpg"),
+    alt: "",
+    quote:
+      "We build the AI features, internal tools and automations behind the interface, and make sure answer engines can find, understand and cite your product when buyers ask about your category.",
+  },
+  {
+    name: "Technical Project Manager",
+    role: "Scope, cadence, delivery",
+    photo: media("veoc-team-tpm.jpg"),
+    alt: "",
+    quote:
+      "We turn an audit into a plan a team can actually ship: what goes first, who owns it, when it lands and how we will know it worked. You always know what is in flight and what is next.",
+  },
+  {
+    name: "Design Engineer",
+    role: "Design and build, together",
+    photo: media("veoc-team-de.jpg"),
+    alt: "",
+    quote:
+      "The people who design the page also build it. That removes the handoff where intent gets lost, and it means performance, accessibility and conversion are decided in the same place, at the same time.",
+  },
+];
+/* PLACEHOLDER: real profile links. */
+export const teamSocials = [
+  { label: "X", href: "https://x.com", icon: "x" },
+  { label: "GitHub", href: "https://github.com", icon: "github" },
+] as const;
+export const teamCardTexture = media("ssKw1Uch7OIVz4Suw9U15iwfys.jpg");
+
+export const pricing = {
+  title: "Pricing",
+  body: "Work with us as a one-off project or keep the team on a monthly retainer. Same people either way.",
+  toggle: { project: "One-off", retainer: "Retainer", note: "(Monthly)" },
+  unit: { project: "/project", retainer: "/mo" },
+  billing: { project: "USD, fixed scope", retainer: "USD, billed monthly" },
+  cta: { label: "Get started", href: "/contact" },
+  texture: media("lu9xdgbj7zB5GkewV6UCW9Y68.jpg"),
+  /* PLACEHOLDER: every price below is illustrative. Set real figures before launch. */
+  plans: [
+    {
+      name: "Audit",
+      project: 3500,
+      retainer: 1500,
+      summary: "Find what is costing you conversions.",
+      features: ["Full website audit", "SEO + AEO review", "Competitive SWOT", "Prioritized roadmap"],
+      featured: false,
+    },
+    {
+      name: "Optimize",
+      project: 9000,
+      retainer: 4500,
+      summary: "Conversion and traffic work, shipped.",
+      features: ["Landing page rebuilds", "A/B test program", "Technical SEO fixes", "Monthly reporting"],
+      featured: false,
+    },
+    {
+      name: "Product",
+      project: 18000,
+      retainer: 8000,
+      summary: "UI/UX for live software.",
+      features: ["UX audit", "Existing UI reworks", "New feature design + build", "Retention experiments"],
+      featured: true,
+    },
+    {
+      name: "Partner",
+      project: 35000,
+      retainer: 15000,
+      summary: "An embedded product team.",
+      features: [
+        "Dedicated project manager",
+        "Design engineering team",
+        "Internal tools + custom builds",
+        "Launch + rollout support",
+      ],
+      featured: false,
+    },
+  ],
+};
+
+export const faq = {
+  label: "Common Queries",
+  body: "How engagements work, what an audit covers and what you get at the end of it.",
+  title: "Everything you need to know about working with us.",
+  cta: { label: "Ask a Question", href: "/contact" },
+  items: [
+    {
+      q: "Who do you work with?",
+      a: "Live companies, mostly software, SaaS and tech, that already have a website and a product in market and want more out of both. We are a better fit for teams with real traffic and users than for pre-launch ideas.",
+    },
+    {
+      q: "What does a website audit cover?",
+      a: "Messaging and positioning, page structure, conversion paths, forms, speed, technical SEO, answer engine visibility, analytics setup and a competitive comparison. You get a prioritized roadmap, not just a list of findings.",
+    },
+    {
+      q: "What is AEO and why does it matter?",
+      a: "Answer engine optimization is making sure AI assistants and AI search results can find, understand and cite your product. Buyers increasingly ask an AI before they search, so we treat it alongside SEO rather than instead of it.",
+    },
+    {
+      q: "Do you only design, or do you build too?",
+      a: "Both. Our design engineers design and ship production code, working in your stack or alongside your developers. That covers marketing sites, UI reworks, new features, internal tools and custom solutions.",
+    },
+    {
+      q: "Retainer or one-off project: which should we choose?",
+      a: "One-off projects suit a defined outcome such as an audit, a landing page rebuild or a single feature. A retainer suits continuous optimization, where feedback and test results turn into regular updates.",
+    },
+    {
+      q: "Can you work with our existing marketing team?",
+      a: "Yes. Much of our work augments a marketing strategy that already exists: sharpening product communication, planning rollouts for new products and making sure the website keeps up with what you ship.",
+    },
+    {
+      q: "How do you measure whether it worked?",
+      a: "We agree a baseline and the metrics that matter before we start, usually conversion rate, qualified traffic and retention. Every change is measured against that baseline and reported back to you.",
+    },
+  ],
+};
+
+export const insights = {
+  title: "Insights",
+  body: "Working notes on conversion, search, answer engines and product UX, written for founders and growth and product leads at software companies.",
+  cta: { label: "All articles", href: "/articles" },
+};

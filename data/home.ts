@@ -3,24 +3,62 @@ import { media } from "./site";
 /*
  * Content note: Veoc Tech copy. Anything marked PLACEHOLDER is a figure, price,
  * name or contact detail that was not supplied and must be confirmed.
- * Image files are still the template's; see IMAGERY.md for replacements.
+ * Work imagery comes from brightajiboye.com/work (public/media/work); the
+ * rest is still listed in IMAGERY.md.
  */
 export const hero = {
   titleMuted: "Websites that convert.",
   title: "Products that retain.",
   body: "Design engineering for SaaS and software teams: audits, conversion, SEO and AEO, shipped by one team.",
   cta: { label: "Book an Audit", href: "/contact" },
-  background: media("veoc-hero-dark-b.jpg"),
+  /** Background wall of shipped work (public/media/work), spread over four columns */
+  wall: [
+    media("work/countersign-cover.jpg"),
+    media("work/verdant-services.jpg"),
+    media("work/lentisca-cover.jpg"),
+    media("work/audit-agent-reports.jpg"),
+    media("work/ask-bright-chat.jpg"),
+    media("work/sable-cover.jpg"),
+    media("work/audit-agent-cover.jpg"),
+    media("work/lentisca-honey.jpg"),
+    media("work/verdant-cover.jpg"),
+    media("work/countersign-inspector.jpg"),
+    media("work/sable-catalog.jpg"),
+    media("work/ask-bright-cover.jpg"),
+    media("work/lentisca-pantry.jpg"),
+    media("work/audit-agent-desktop.jpg"),
+    media("work/verdant-hero.jpg"),
+    media("work/sable-release.jpg"),
+  ],
   product: {
-    title: "Website Audit",
-    meta: "// Conversion + traffic",
-    href: "/audit",
-    video: media("2WO0ZC7yTbYNkxdTbPKkcOs30s.mp4"),
-    videoLabel: "Website audit preview",
+    title: "Selected Work",
+    meta: "// Six recent builds",
+    href: "/project",
     backdrop: media("veoc-hero-card.jpg"),
   },
   trust: "For live software companies that want more from the website and product they already have.",
 };
+
+/**
+ * The work reel: stills from shipped projects (brightajiboye.com/work),
+ * cut together in the hero card and the showreel dialog.
+ */
+export const workReel = [
+  { src: media("work/countersign-cover.jpg"), project: "Countersign", alt: "Countersign payment-verification website on a desktop and phone" },
+  { src: media("work/audit-agent-cover.jpg"), project: "Website Audit Agent", alt: "Website Audit Agent landing page on a desktop monitor" },
+  { src: media("work/lentisca-cover.jpg"), project: "Lentisca", alt: "Lentisca pantry brand website on a laptop and phone" },
+  { src: media("work/verdant-cover.jpg"), project: "Verdant", alt: "Verdant venture studio homepage on a desktop monitor" },
+  { src: media("work/ask-bright-cover.jpg"), project: "Ask Bright", alt: "Ask Bright AI assistant chat on two phones" },
+  { src: media("work/sable-cover.jpg"), project: "Sable Records", alt: "Sable Records record label homepage" },
+  { src: media("work/countersign-inspector.jpg"), project: "Countersign", alt: "Countersign Inspector screen giving a verdict on a payment email" },
+  { src: media("work/audit-agent-reports.jpg"), project: "Website Audit Agent", alt: "Website Audit Agent report pages laid out in a spread" },
+  { src: media("work/lentisca-honey.jpg"), project: "Lentisca", alt: "Lentisca thyme honey product page on a laptop and phone" },
+  { src: media("work/verdant-services.jpg"), project: "Verdant", alt: "Verdant services section on a laptop and phone" },
+  { src: media("work/sable-catalog.jpg"), project: "Sable Records", alt: "Sable Records catalog page with vinyl release artwork" },
+  { src: media("work/ask-bright-chat.jpg"), project: "Ask Bright", alt: "Ask Bright suggested questions and an answer on two phones" },
+  { src: media("work/lentisca-pantry.jpg"), project: "Lentisca", alt: "Lentisca pantry page on a desktop monitor" },
+  { src: media("work/sable-release.jpg"), project: "Sable Records", alt: "Sable Records new release page" },
+];
 
 /** What we do, shown as a text ticker under the hero (replaces the template's client logos). */
 export const heroTags = [
@@ -167,12 +205,10 @@ export const experiences = {
 };
 
 export const showreel = {
-  body: "A short walkthrough of how an audit turns into a prioritized roadmap, and how that roadmap turns into shipped pages.",
-  duration: "2mins watch",
+  body: "A short reel of sites and products we have designed and shipped, from AI tools and fintech to brand launches.",
+  duration: "6 projects, 40s",
   title: "Conversion by Design.",
-  poster: media("veoc-showreel.jpg"),
-  /** PLACEHOLDER: template clip. Replace with a Veoc Tech walkthrough video. */
-  video: media("2WO0ZC7yTbYNkxdTbPKkcOs30s.mp4"),
+  poster: media("work/countersign-cover.jpg"),
 };
 
 export const process = {

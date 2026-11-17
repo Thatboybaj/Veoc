@@ -4,12 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRightIcon } from "@phosphor-icons/react";
-import { hero, heroTags } from "@/data/home";
+import { hero, heroTags, workReel } from "@/data/home";
 import { spring } from "@/lib/motion";
 import { Button } from "../ui/Button";
 import { ProgressiveBlur } from "../ui/ProgressiveBlur";
 import { Reveal } from "../ui/Reveal";
 import { Ticker } from "../ui/Ticker";
+import { WorkReel } from "../ui/WorkReel";
+import { WorkWall } from "../ui/WorkWall";
 
 export function Hero() {
   return (
@@ -24,8 +26,9 @@ export function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ type: "spring", bounce: 0.2, duration: 1, delay: 0.2 }}
         >
-          <Image src={hero.background} alt="" fill priority sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-linear-to-r from-ink/80 via-ink/30 to-ink/0 max-lg:bg-ink/45" />
+          <WorkWall images={hero.wall} />
+          {/* Darker than the old render: the wall is busy, so the headline needs more contrast */}
+          <div className="absolute inset-0 bg-linear-to-r from-ink/90 via-ink/60 to-ink/25 max-lg:bg-ink/65" />
           <div className="absolute inset-x-0 bottom-0 h-[46%] bg-linear-to-b from-ink/0 to-ink/60">
             <ProgressiveBlur to="bottom" className="absolute inset-0" />
           </div>
@@ -72,15 +75,11 @@ export function Hero() {
                 className="object-cover"
               />
               <div className="relative overflow-hidden rounded-[18px] bg-paper">
-                <video
-                  src={hero.product.video}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  aria-label={hero.product.videoLabel}
-                  className="h-[220px] w-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105"
+                <WorkReel
+                  frames={workReel}
+                  sizes="(min-width: 1200px) 320px, 100vw"
+                  priority
+                  className="h-[220px] w-full transition-transform duration-700 ease-out-soft group-hover:scale-105"
                 />
               </div>
               <div className="relative flex items-center justify-between p-3.5">

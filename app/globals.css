@@ -94,6 +94,46 @@
   --animate-ticker: ticker var(--ticker-duration, 40s) linear infinite;
   --animate-spin-slow: spin-ccw 5s linear infinite;
   --animate-pixel: pixel-step 1.2s steps(4) infinite;
+  /* Work reel: slow push-in on the current frame, and its progress bar */
+  --animate-reel-push: reel-push var(--reel-hold, 3.7s) linear forwards;
+  --animate-reel-progress: reel-progress 2.8s linear forwards;
+  /* Home hero work wall: columns drift in alternate directions */
+  --animate-wall-up: wall-up 80s linear infinite;
+  --animate-wall-down: wall-down 80s linear infinite;
+}
+
+@keyframes wall-up {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+@keyframes wall-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes reel-push {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+@keyframes reel-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
 }
 
 :root {

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { articlesPage, formatDate, type Article } from "@/data/articles";
 import { Reveal } from "../../ui/Reveal";
+import { noOrphan } from "@/lib/text";
 
 /** Cover image with the title card overlapping its lower edge. */
 export function ArticleHero({ article }: { article: Article }) {
@@ -16,7 +17,7 @@ export function ArticleHero({ article }: { article: Article }) {
           className="relative z-[2] flex w-full max-w-[991px] flex-col gap-[30px] rounded-4xl bg-paper px-5 pt-[30px] pb-10 shadow-[inset_0_0_0_1px_rgb(26_26_26/0.06)] lg:px-10 lg:pt-[50px]"
         >
           <div className="flex flex-col gap-5">
-            <h1 className="text-h1 font-medium">{article.title}</h1>
+            <h1 className="text-h2 font-medium max-md:text-[clamp(1.125rem,6.9vw-0.275rem,2.1875rem)]">{noOrphan(article.title)}</h1>
             <p className="max-w-[540px] tracking-normal text-ink/80">{article.excerpt}</p>
           </div>
           <dl className="flex gap-[30px]">

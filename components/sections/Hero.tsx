@@ -35,8 +35,11 @@ export function Hero() {
           <div className="flex flex-col items-start gap-[26px]">
             <div className="flex flex-col gap-3.5">
               <Reveal onLoad delay={0.5}>
-                <h1 className="max-w-[500px] text-h1 font-medium text-wrap text-paper">
-                  <span className="text-paper/60">{hero.titleMuted}</span> {hero.title}
+                {/* Exactly two lines: one sentence per line. On phones the size
+                    scales with the viewport so the longer line always fits. */}
+                <h1 className="text-h1 font-medium text-paper max-md:text-[clamp(1.75rem,10.9vw-0.45rem,2.8125rem)]">
+                  <span className="block text-paper/60">{hero.titleMuted}</span>{" "}
+                  <span className="block">{hero.title}</span>
                 </h1>
               </Reveal>
               <Reveal onLoad delay={0.7}>

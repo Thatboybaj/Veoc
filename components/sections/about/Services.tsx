@@ -19,7 +19,7 @@ export function Services() {
               as="h2"
               text={services.statement}
               litUntil={services.litUntil}
-              className="max-w-[860px] text-lead font-medium text-wrap"
+              className="max-w-[860px] text-lead font-medium"
             />
             <Reveal>
               <p className="max-w-[700px] text-body font-light">{services.body}</p>

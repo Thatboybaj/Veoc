@@ -158,17 +158,23 @@ body {
   overflow-x: clip;
 }
 
-/* The reference lets its large headings wrap naturally inside fixed
-   max-widths, so h1/h2 keep normal wrapping to reproduce its line breaks;
-   smaller headings are balanced. */
-h3,
-h4,
-h5,
-h6 {
-  text-wrap: balance;
-}
-p {
-  text-wrap: pretty;
+/* Headings are balanced so no line ends on a lone word. Each heading's
+   max-width is set so it lands on two or three lines at desktop. Long
+   statement headings (more than ~6 lines on phones, past where balance
+   stops working) opt into `text-pretty` instead, which still avoids orphans. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+  p,
+  blockquote {
+    text-wrap: pretty;
+  }
 }
 
 ::selection {

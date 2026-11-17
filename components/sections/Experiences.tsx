@@ -6,6 +6,7 @@ import { CaretLeftIcon, CaretRightIcon, QuotesIcon } from "@phosphor-icons/react
 import { experiences } from "@/data/home";
 import { Reveal } from "../ui/Reveal";
 import { GiantTicker, NewsTicker } from "../ui/Ticker";
+import { noOrphan } from "@/lib/text";
 
 const CARD = 285;
 const GAP = 16;
@@ -88,7 +89,7 @@ export function Experiences() {
                 </div>
                 <figure className="relative px-2.5 pt-5 pb-2.5">
                   <QuotesIcon aria-hidden size={24} weight="fill" className="absolute -top-3 left-2.5 opacity-10" />
-                  <blockquote className="text-quote">{t.quote}</blockquote>
+                  <blockquote className="text-quote">{noOrphan(t.quote)}</blockquote>
                 </figure>
                 <div className="flex gap-2.5 px-2.5 pt-2.5 pb-5">
                   <span aria-hidden className="w-[3px] rounded-sm bg-current opacity-10" />

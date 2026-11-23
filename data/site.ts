@@ -9,7 +9,7 @@ export const site = {
   /* PLACEHOLDER: set NEXT_PUBLIC_SITE_URL to the live domain when deploying. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://veoctech.com").replace(/\/$/, ""),
   headline: "Design Engineering Studio for SaaS Teams",
-  shareImage: media("veoc-hero-dark-a.jpg"),
+  shareImage: media("nature/share-fog-treeline.jpg"),
   founder: { name: "Olayinka Adeyefa", role: "CEO & Design Engineering Lead" },
   description:
     "Design engineering studio for SaaS and software teams. Website audits, conversion optimization, SEO and AEO, and retention-focused UI/UX.",
@@ -67,7 +67,7 @@ export const site = {
       },
     ] satisfies { title: string; links: NavLink[] }[],
     background: {
-      src: media("veoc-footer-b.jpg"),
+      src: media("nature/footer-misty-forest.jpg"),
       width: 2688,
       height: 1152,
       alt: "",

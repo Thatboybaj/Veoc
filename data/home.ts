@@ -10,7 +10,7 @@ export const hero = {
   titleMuted: "Websites that convert.",
   title: "Products that retain.",
   body: "Design engineering for SaaS and software teams: audits, conversion, SEO and AEO, shipped by one team.",
-  cta: { label: "Book an Audit", href: "/contact" },
+  cta: { label: "See Our Work", href: "/project" },
   /** Background wall of shipped work (public/media/work), spread over four columns */
   wall: [
     media("work/countersign-cover.jpg"),
@@ -76,10 +76,10 @@ export const intro = {
     count: "4",
     label: "disciplines, one team",
     avatars: [
-      media("veoc-team-de.jpg"),
-      media("veoc-team-gtm.jpg"),
-      media("veoc-team-tpm.jpg"),
-      media("veoc-team-brand.jpg"),
+      media("nature/team-fern.jpg"),
+      media("nature/team-ocean.jpg"),
+      media("nature/team-stars.jpg"),
+      media("nature/team-dunes.jpg"),
     ],
   },
   speed: { value: 2, suffix: "", caption: "Ways to work with us: retainer or one-off." },
@@ -252,7 +252,7 @@ export const team = [
   {
     name: "AI Engineer",
     role: "Automation, agents and AEO",
-    photo: media("veoc-team-gtm.jpg"),
+    photo: media("nature/team-ocean.jpg"),
     alt: "",
     quote:
       "We build the AI features, internal tools and automations behind the interface, and make sure answer engines can find, understand and cite your product when buyers ask about your category.",
@@ -260,7 +260,7 @@ export const team = [
   {
     name: "Technical Project Manager",
     role: "Scope, cadence, delivery",
-    photo: media("veoc-team-tpm.jpg"),
+    photo: media("nature/team-stars.jpg"),
     alt: "",
     quote:
       "We turn an audit into a plan a team can actually ship: what goes first, who owns it, when it lands and how we will know it worked. You always know what is in flight and what is next.",
@@ -268,7 +268,7 @@ export const team = [
   {
     name: "Design Engineer",
     role: "Design and build, together",
-    photo: media("veoc-team-de.jpg"),
+    photo: media("nature/team-fern.jpg"),
     alt: "",
     quote:
       "The people who design the page also build it. That removes the handoff where intent gets lost, and it means performance, accessibility and conversion are decided in the same place, at the same time.",

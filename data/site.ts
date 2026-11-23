@@ -6,16 +6,22 @@ export const media = (file: string) => `/media/${file}`;
 
 export const site = {
   name: "Veoc Tech",
+  /* PLACEHOLDER: set NEXT_PUBLIC_SITE_URL to the live domain when deploying. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://veoctech.com").replace(/\/$/, ""),
+  headline: "Design Engineering Studio for SaaS Teams",
+  shareImage: media("veoc-hero-dark-a.jpg"),
+  founder: { name: "Olayinka Adeyefa", role: "CEO & Design Engineering Lead" },
   description:
     "Design engineering studio for SaaS and software teams. Website audits, conversion optimization, SEO and AEO, and retention-focused UI/UX.",
   nav: [
     { label: "Work", href: "/project" },
-    { label: "Services", href: "/#capabilities" },
+    { label: "Services", href: "/services" },
     { label: "Insights", href: "/articles" },
     { label: "Pricing", href: "/#pricing" },
     { label: "Studio", href: "/about" },
   ] satisfies NavLink[],
-  cta: { label: "Book an Audit", href: "/contact" },
+  /** Nav button (desktop and mobile menu): books a 30-minute audit call directly */
+  cta: { label: "Book an Audit", href: "https://calendly.com/xd-olayinka/30min" },
   news: {
     tag: "//VEOC",
     text: "Now booking website audits and design engineering retainers for SaaS and software teams. Start with an audit, then keep us on to ship the roadmap: conversion, search and retention work on a regular release cadence.",

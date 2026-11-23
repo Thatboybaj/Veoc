@@ -11,7 +11,8 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/project/${project.slug}`}
-      aria-label={`${project.title} — ${project.category}`}
+      aria-label={`${project.title}, ${project.category}`}
+      data-cursor="View case"
       className="group relative block p-0 lg:p-4"
     >
       {/* Hairlines that run past the card to form the grid */}
@@ -27,15 +28,20 @@ export function ProjectCard({ project }: { project: Project }) {
             alt=""
             fill
             sizes="(min-width: 1200px) 440px, 100vw"
-            className="object-cover transition-[opacity,transform] duration-500 ease-out-soft lg:scale-105 lg:opacity-0 lg:group-hover:scale-100 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100"
+            className={`object-cover transition-[opacity,transform] duration-500 ease-out-soft ${
+              project.coverShowsBrand
+                ? "object-top lg:group-hover:scale-105"
+                : "lg:scale-105 lg:opacity-0 lg:group-hover:scale-100 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100"
+            }`}
           />
-          <span className="absolute left-2.5 top-2.5 z-[2] rounded-full bg-paper px-4 pt-2 pb-[7px] font-mono text-tag uppercase shadow-[0_0_0_1px_rgb(26_26_26/0.08)]">
+          <span className="absolute left-2.5 top-2.5 z-[2] rounded-full bg-paper px-4 py-2 case-label shadow-[0_0_0_1px_rgb(26_26_26/0.08)]">
             {project.category}
           </span>
-          {/* Anonymised client type, in the slot the client logo used to occupy */}
-          <span className="relative z-[1] flex h-[57px] max-w-[260px] items-center px-5 text-center font-mono text-label text-paper uppercase transition-colors duration-500 lg:text-ink/40 lg:group-hover:text-paper lg:group-focus-visible:text-paper">
-            {project.client}
-          </span>
+          {!project.coverShowsBrand && (
+            <span className="relative z-[1] flex h-[57px] max-w-[260px] items-center px-5 text-center font-mono text-label text-paper uppercase transition-colors duration-500 lg:text-ink/40 lg:group-hover:text-paper lg:group-focus-visible:text-paper">
+              {project.client}
+            </span>
+          )}
         </div>
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-t-sm rounded-b-[19px]">
           {project.stats.map((s) => (

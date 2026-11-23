@@ -27,8 +27,8 @@ export const stagger = 0.1;
 export const inView = { once: true, amount: 0.2 } as const;
 
 export const fade: Variants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1 },
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0 },
 };
 
 export const slideLeft: Variants = {

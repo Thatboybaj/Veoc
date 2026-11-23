@@ -23,7 +23,7 @@ export function ContactHero() {
           <div aria-hidden className="absolute inset-0 bg-ink/40" />
         </Reveal>
         <Reveal onLoad delay={0.2} className="relative">
-          <h1 className="max-w-[440px] text-h1 font-medium">{contactHero.title}</h1>
+          <h1 className="max-w-[620px] text-h1 font-medium">{contactHero.title}</h1>
         </Reveal>
         <Reveal onLoad delay={0.3} className="relative flex flex-col items-start">
           <a

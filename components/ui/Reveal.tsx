@@ -30,6 +30,20 @@ export function Reveal({
   transition = variant === "slideLeft" ? spring.slide : spring.enter,
   as = "div",
 }: RevealProps) {
+  // Above-the-fold entrances run in CSS so headings and hero images paint before hydration.
+  if (onLoad && variant !== "dropDown") {
+    const Plain = as;
+    return (
+      <Plain
+        data-reveal
+        className={`reveal-load reveal-load-${variant} ${className ?? ""}`}
+        style={{ animationDelay: `${delay}s` }}
+      >
+        {children}
+      </Plain>
+    );
+  }
+
   const Tag = motion[as];
   return (
     <Tag

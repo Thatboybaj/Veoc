@@ -1,4 +1,7 @@
+import Link from "next/link";
 import { services } from "@/data/about";
+import { clients } from "@/data/clients";
+import { ClientLogo } from "../../ui/ClientLogo";
 import { Reveal } from "../../ui/Reveal";
 import { ScrollText } from "../../ui/ScrollText";
 import { SectionLabel } from "../../ui/SectionLabel";
@@ -28,12 +31,15 @@ export function Services() {
         </div>
         <Reveal delay={0.1}>
           <ul aria-label={services.logosLabel} className="flex flex-wrap items-center gap-2.5">
-            {services.clients.map((client) => (
-              <li
-                key={client}
-                className="flex h-[41px] items-center rounded-sm border border-paper/15 px-5 font-mono text-label font-light uppercase"
-              >
-                {client}
+            {clients.map((client) => (
+              <li key={client.slug}>
+                <Link
+                  href={`/project/${client.slug}`}
+                  aria-label={`${client.name} case study`}
+                  className="flex h-[52px] items-center rounded-sm border border-paper/15 px-5 transition-colors duration-200 hover:border-paper/40 hover:bg-paper/10"
+                >
+                  <ClientLogo client={client} scale={0.75} />
+                </Link>
               </li>
             ))}
           </ul>

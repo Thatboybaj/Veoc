@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
 import { Intro } from "@/components/sections/Intro";
 import { Works } from "@/components/sections/Works";
@@ -11,10 +12,20 @@ import { Collective } from "@/components/sections/Collective";
 import { Pricing } from "@/components/sections/Pricing";
 import { Faq } from "@/components/sections/Faq";
 import { Insights } from "@/components/sections/Insights";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { faq } from "@/data/home";
+import { site } from "@/data/site";
+import { faqLd, pageMeta } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  ...pageMeta({ title: site.headline, description: site.description, path: "/" }),
+  title: { absolute: `${site.name} | ${site.headline}` },
+};
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={faqLd(faq.items)} />
       <Hero />
       <Intro />
 

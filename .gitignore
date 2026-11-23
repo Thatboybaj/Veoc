@@ -20,6 +20,9 @@
 # production
 /build
 
+# raw design exports, may contain unmasked personal details
+/_figma-exports/
+
 # misc
 .DS_Store
 *.pem

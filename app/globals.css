@@ -26,6 +26,7 @@
 
   /* Fonts */
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-clash), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
   --font-plex: var(--font-plex-mono), ui-monospace, monospace;
   --font-glyph: var(--font-jaini), serif;
@@ -46,19 +47,19 @@
      desktop size at 1200px. */
   --text-giant: clamp(8rem, -1.35rem + 18.46vw, 12.5rem); /* 128 → 200 */
   --text-giant--line-height: 1.1;
-  --text-giant--letter-spacing: -0.04em;
-  --text-display: clamp(4rem, -0.67rem + 9.23vw, 6.25rem); /* 64 → 100 */
+  --text-giant--letter-spacing: -0.015em;
+  --text-display: clamp(2.75rem, 1.07rem + 6.91vw, 6.25rem); /* 44 → 100 (Clash Display runs wide) */
   --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.04em;
+  --text-display--letter-spacing: -0.015em;
   --text-h1: clamp(2.8125rem, -0.43rem + 6.41vw, 4.375rem); /* 45 → 70 */
   --text-h1--line-height: 1.1;
-  --text-h1--letter-spacing: -0.04em;
+  --text-h1--letter-spacing: -0.015em;
   --text-h2: clamp(2.1875rem, -0.28rem + 4.87vw, 3.375rem); /* 35 → 54 */
   --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.04em;
+  --text-h2--letter-spacing: -0.015em;
   --text-lead: clamp(2.1875rem, -0.54rem + 5.38vw, 3.5rem); /* 35 → 56 scroll-lit copy */
   --text-lead--line-height: 1.07;
-  --text-lead--letter-spacing: -2px;
+  --text-lead--letter-spacing: -0.015em;
   --text-h3: 1.75rem; /* 28 */
   --text-h3--line-height: 1.4;
   --text-h3--letter-spacing: -0.01em;
@@ -198,10 +199,11 @@ body {
   overflow-x: clip;
 }
 
-/* Headings are balanced so no line ends on a lone word. Each heading's
-   max-width is set so it lands on two or three lines at desktop. Long
-   statement headings (more than ~6 lines on phones, past where balance
-   stops working) opt into `text-pretty` instead, which still avoids orphans. */
+/* Headings use Clash Display, balanced so no line ends on a lone word. Each
+   heading's max-width is set so it lands on two or three lines at desktop.
+   Long statements (past ~6 lines on phones, where balance stops working)
+   join their last two words instead (lib/text.ts). In the base layer so a
+   utility such as font-mono or text-pretty still wins. */
 @layer base {
   h1,
   h2,
@@ -209,6 +211,9 @@ body {
   h4,
   h5,
   h6 {
+    font-family: var(--font-clash), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-variation-settings: normal;
+    overflow-wrap: break-word;
     text-wrap: balance;
   }
   p,
@@ -228,6 +233,16 @@ body {
   border-radius: 4px;
 }
 
+/* Project and article category label */
+@utility case-label {
+  font-family: var(--font-clash), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: normal;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+}
+
 @utility tabular {
   font-variant-numeric: tabular-nums;
 }
@@ -239,9 +254,42 @@ body {
   animation-play-state: paused;
 }
 
+/* Page-load entrances: same offsets as the motion tokens, no JavaScript needed */
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes reveal-slide {
+  from {
+    opacity: 0;
+    transform: translateX(150px);
+  }
+}
+@keyframes reveal-opacity {
+  from {
+    opacity: 0;
+  }
+}
+.reveal-load {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: backwards;
+}
+.reveal-load-fade {
+  animation-name: reveal-fade;
+}
+.reveal-load-slideLeft {
+  animation-name: reveal-slide;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .reveal-load {
+    animation-name: reveal-opacity;
   }
   .animate-ticker,
   .animate-spin-slow,

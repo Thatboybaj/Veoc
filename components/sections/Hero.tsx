@@ -4,11 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRightIcon } from "@phosphor-icons/react";
-import { hero, heroTags, workReel } from "@/data/home";
+import { clients } from "@/data/clients";
+import { hero, workReel } from "@/data/home";
 import { spring } from "@/lib/motion";
 import { Button } from "../ui/Button";
+import { ClientLogo } from "../ui/ClientLogo";
 import { ProgressiveBlur } from "../ui/ProgressiveBlur";
 import { Reveal } from "../ui/Reveal";
+import { SplitWords } from "../ui/SplitWords";
 import { Ticker } from "../ui/Ticker";
 import { WorkReel } from "../ui/WorkReel";
 import { WorkWall } from "../ui/WorkWall";
@@ -37,14 +40,12 @@ export function Hero() {
         <div className="relative z-[4] flex flex-col gap-10 px-5 lg:flex-row lg:items-start lg:justify-between lg:px-10">
           <div className="flex flex-col items-start gap-[26px]">
             <div className="flex flex-col gap-3.5">
-              <Reveal onLoad delay={0.5}>
-                {/* Exactly two lines: one sentence per line. On phones the size
-                    scales with the viewport so the longer line always fits. */}
-                <h1 className="text-h1 font-medium text-paper max-md:text-[clamp(1.75rem,10.9vw-0.45rem,2.8125rem)]">
-                  <span className="block text-paper/60">{hero.titleMuted}</span>{" "}
-                  <span className="block">{hero.title}</span>
-                </h1>
-              </Reveal>
+              {/* Exactly two lines: one sentence per line. On phones the size
+                  scales with the viewport so the longer line always fits. */}
+              <h1 className="text-h1 font-medium text-paper max-md:text-[clamp(1.4375rem,9.2vw-0.37rem,2.8125rem)]">
+                <SplitWords onLoad delay={0.4} text={hero.titleMuted} className="block text-paper/60" />{" "}
+                <SplitWords onLoad delay={0.6} text={hero.title} className="block" />
+              </h1>
               <Reveal onLoad delay={0.7}>
                 <p className="max-w-[390px] text-body font-light text-paper/85">{hero.body}</p>
               </Reveal>
@@ -101,12 +102,12 @@ export function Hero() {
         <Reveal onLoad delay={1.4} className="relative z-[3] flex flex-col gap-2.5 px-5 lg:px-10 lg:pb-[50px]">
           <p className="max-w-[300px] text-small leading-[1.4] text-paper">{hero.trust}</p>
           <Ticker speed={20} gap={10} fade={8} className="rounded-sm">
-            {heroTags.map((tag) => (
+            {clients.map((client) => (
               <span
-                key={tag}
-                className="flex h-[57px] shrink-0 items-center rounded-sm border border-paper/20 bg-paper/10 px-6 font-mono text-label font-light whitespace-nowrap text-paper uppercase backdrop-blur-sm"
+                key={client.slug}
+                className="flex h-[57px] w-[170px] shrink-0 items-center justify-center rounded-sm border border-paper/20 bg-paper/10 px-6 backdrop-blur-sm"
               >
-                {tag}
+                <ClientLogo client={client} scale={0.9} />
               </span>
             ))}
           </Ticker>

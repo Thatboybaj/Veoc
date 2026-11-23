@@ -60,19 +60,6 @@ export const workReel = [
   { src: media("work/sable-release.jpg"), project: "Sable Records", alt: "Sable Records new release page" },
 ];
 
-/** What we do, shown as a text ticker under the hero (replaces the template's client logos). */
-export const heroTags = [
-  "Website audits",
-  "Conversion optimization",
-  "SEO",
-  "AEO",
-  "Retention UI/UX",
-  "Design engineering",
-  "Internal tools",
-  "Competitive analysis",
-  "Product rollouts",
-];
-
 export const intro = {
   /** Lit on scroll, letter by letter. `litUntil` characters start lit. */
   statement:

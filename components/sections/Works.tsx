@@ -1,4 +1,4 @@
-import { projects, projectsPage } from "@/data/projects";
+import { featuredProjects, projectsPage } from "@/data/projects";
 import { ProjectCard } from "../ui/ProjectCard";
 import { Reveal } from "../ui/Reveal";
 import { GiantTicker } from "../ui/Ticker";
@@ -10,7 +10,7 @@ export function Works() {
         <GiantTicker title={projectsPage.title} />
       </div>
       <ul className="grid gap-5 px-5 lg:grid-cols-3 lg:gap-x-5 lg:gap-y-0 lg:px-10">
-        {projects.map((project, i) => (
+        {featuredProjects.map((project, i) => (
           <Reveal as="li" key={project.slug} delay={(i % 3) * 0.1}>
             <ProjectCard project={project} />
           </Reveal>

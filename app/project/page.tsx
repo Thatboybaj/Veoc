@@ -1,19 +1,23 @@
 import type { Metadata } from "next";
 import { ProjectsFaq } from "@/components/sections/projects/ProjectsFaq";
-import { ProjectsHero } from "@/components/sections/projects/ProjectsHero";
 import { ProjectsList } from "@/components/sections/projects/ProjectsList";
-import { projectsPage } from "@/data/projects";
+import { WorksIntro } from "@/components/sections/projects/WorksIntro";
+import { WorksMosaic } from "@/components/sections/projects/WorksMosaic";
+import { cases, playbooks, projectsPage } from "@/data/projects";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: projectsPage.title,
   description: projectsPage.description,
-};
+  path: "/project",
+});
 
 export default function ProjectsPage() {
   return (
     <>
-      <ProjectsHero />
-      <ProjectsList />
+      <WorksIntro />
+      <WorksMosaic items={cases} />
+      <ProjectsList items={playbooks} />
       <ProjectsFaq />
     </>
   );

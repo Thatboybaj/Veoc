@@ -11,6 +11,8 @@ export type Article = {
   slug: string;
   category: string;
   title: string;
+  /** Shorter title for search results */
+  seoTitle: string;
   excerpt: string;
   author: string;
   image: string;
@@ -39,6 +41,7 @@ export const articles: Article[] = [
     slug: "what-a-website-conversion-audit-actually-covers-and-what-it-should-hand-you",
     category: "Conversion",
     title: "What a Website Conversion Audit Actually Covers, and What It Should Hand You",
+    seoTitle: "What a Website Conversion Audit Should Cover",
     excerpt: "A useful audit is not a list of opinions about your homepage. Here is what it should examine and what you should own when it ends.",
     author: "Veoc Tech Strategy",
     image: media("work/audit-agent-reports.jpg"),
@@ -114,6 +117,7 @@ export const articles: Article[] = [
     slug: "aeo-vs-seo-getting-cited-by-answer-engines-without-abandoning-search",
     category: "Search",
     title: "AEO vs SEO: Getting Cited by Answer Engines Without Abandoning Search",
+    seoTitle: "AEO vs SEO: Getting Cited by Answer Engines",
     excerpt: "Answer engines change how buyers research software. The work that earns citations overlaps with good SEO more than most teams expect.",
     author: "Veoc Tech Search",
     image: media("work/ask-bright-chat.jpg"),
@@ -195,6 +199,7 @@ export const articles: Article[] = [
     slug: "design-engineering-why-the-people-who-design-the-page-should-ship-it",
     category: "Engineering",
     title: "Design Engineering: Why the People Who Design the Page Should Ship It",
+    seoTitle: "Design Engineering: Why Designers Should Ship",
     excerpt: "The handoff between design and development is where conversion work loses its detail. Design engineering removes the handoff.",
     author: "Veoc Tech Design Engineering",
     image: media("work/verdant-services.jpg"),
@@ -272,6 +277,7 @@ export const articles: Article[] = [
     slug: "retention-is-a-ui-problem-reworking-live-product-interfaces-without-breaking-habits",
     category: "Retention",
     title: "Retention Is a UI Problem: Reworking Live Product Interfaces Without Breaking Habits",
+    seoTitle: "Retention Is a UI Problem: Reworking Live UX",
     excerpt: "Churn is often blamed on pricing or missing features. Much of it starts in an interface that makes the valuable thing hard to repeat.",
     author: "Veoc Tech Product",
     image: media("work/countersign-inspector.jpg"),
@@ -350,6 +356,7 @@ export const articles: Article[] = [
     slug: "a-swot-based-competitive-framework-for-finding-and-testing-new-messaging-angles",
     category: "Strategy",
     title: "A SWOT-Based Competitive Framework for Finding and Testing New Messaging Angles",
+    seoTitle: "A SWOT Framework for Testing New Messaging",
     excerpt: "SWOT has a reputation as a workshop exercise. Used rigorously, it is a fast way to find positioning your competitors have left open.",
     author: "Veoc Tech Strategy",
     image: media("work/lentisca-pantry.jpg"),
@@ -426,6 +433,7 @@ export const articles: Article[] = [
     slug: "from-customer-feedback-to-website-update-a-release-cadence-for-your-marketing-site",
     category: "Process",
     title: "From Customer Feedback to Website Update: A Release Cadence for Your Marketing Site",
+    seoTitle: "A Release Cadence for Your Marketing Site",
     excerpt: "Your product ships every week while your website changes twice a year. A simple cadence closes that gap, especially around launches.",
     author: "Veoc Tech GTM Engineering",
     image: media("work/sable-release.jpg"),

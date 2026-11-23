@@ -144,11 +144,11 @@ export const servicesProcess = {
   label: "How We Work",
   title: "From first audit to the next release.",
   steps: [
-    { title: "Audit", body: "We review the site or product, its search presence and its closest competitors.", image: "nature/step-audit-aerial-pines.jpg" },
-    { title: "Prioritize", body: "Findings become a ranked roadmap, ordered by likely impact and effort.", image: "nature/step-prioritize-fog-path.jpg" },
-    { title: "Design", body: "We design the fix in context, with real content and every interface state.", image: "nature/step-design-sun-rays.jpg" },
-    { title: "Ship", body: "The same team builds it, checks it and releases it to your live environment.", image: "nature/step-ship-canopy.jpg" },
-    { title: "Measure", body: "We read the result against an agreed baseline and feed it into the next cycle.", image: "nature/forest-glow.jpg" },
+    { title: "Audit", body: "We review the site or product, its search presence and its closest competitors.", image: "veoc-cap-audit.png" },
+    { title: "Prioritize", body: "Findings become a ranked roadmap, ordered by likely impact and effort.", image: "veoc-process.png" },
+    { title: "Design", body: "We design the fix in context, with real content and every interface state.", image: "veoc-cap-product.png" },
+    { title: "Ship", body: "The same team builds it, checks it and releases it to your live environment.", image: "veoc-cap-search.png" },
+    { title: "Measure", body: "We read the result against an agreed baseline and feed it into the next cycle.", image: "veoc-vision.jpg" },
   ],
 };
 

@@ -12,14 +12,16 @@ type TickerProps = {
   /** Fade the edges with a mask, as a percentage of the width */
   fade?: number;
   className?: string;
+  /** Run left to right */
+  reverse?: boolean;
 };
 
 /**
  * Infinite marquee. Two copies of the content sit side by side and the track
  * slides by exactly one copy (transform only). Duration is derived from the
- * measured width so the speed is constant at every breakpoint.
+ * measured width so the speed is constant at every breakpoint. Pauses on hover.
  */
-export function Ticker({ children, speed = 28, gap = 60, fade = 0, className = "" }: TickerProps) {
+export function Ticker({ children, speed = 28, gap = 60, fade = 0, className = "", reverse = false }: TickerProps) {
   const track = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -37,8 +39,13 @@ export function Ticker({ children, speed = 28, gap = 60, fade = 0, className = "
     : undefined;
 
   return (
-    <div className={`overflow-hidden ${className}`} style={{ maskImage: mask, WebkitMaskImage: mask }}>
-      <div ref={track} className="animate-ticker flex w-max will-change-transform">
+    <div className={`group/ticker overflow-hidden ${className}`} style={{ maskImage: mask, WebkitMaskImage: mask }}>
+      <div
+        ref={track}
+        className={`animate-ticker flex w-max will-change-transform group-hover/ticker:[animation-play-state:paused] ${
+          reverse ? "[animation-direction:reverse]" : ""
+        }`}
+      >
         {[0, 1].map((copy) => (
           <div
             key={copy}
@@ -62,7 +69,7 @@ export function GiantTicker({ title, as: Tag = "h2" }: { title: string; as?: "h1
       <Ticker speed={28} gap={60} className="w-full" >
         {[0, 1, 2].map((i) => (
           <div key={i} aria-hidden className="flex items-center gap-[60px]">
-            <span className="text-giant font-bold whitespace-nowrap">{title}</span>
+            <span className="font-display text-giant font-normal whitespace-nowrap [font-variation-settings:normal]">{title}</span>
             <Asterisk className="animate-spin-slow size-[96px] text-surface lg:size-[151px]" />
           </div>
         ))}

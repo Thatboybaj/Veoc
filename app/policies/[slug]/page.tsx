@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { PolicyBody } from "@/components/sections/policies/PolicyBody";
 import { PolicyHero } from "@/components/sections/policies/PolicyHero";
 import { getPolicy, policies } from "@/data/policies";
+import { site } from "@/data/site";
+import { pageMeta } from "@/lib/seo";
 
 type Props = PageProps<"/policies/[slug]">;
 
@@ -20,7 +22,12 @@ export const instant = false;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const policy = getPolicy(slug);
-  return policy ? { title: policy.title } : {};
+  if (!policy) return {};
+  return pageMeta({
+    title: policy.title,
+    description: `${policy.title} for ${site.name}, covering how the studio works with clients and website visitors.`,
+    path: `/policies/${slug}`,
+  });
 }
 
 export default async function PolicyPage({ params }: Props) {

@@ -61,8 +61,7 @@ export const services = {
   statement: "We design, build and optimize the surfaces your customers actually touch.",
   litUntil: 0,
   body: "From the first search or AI answer that mentions you, to the landing page, to the product interface people use every day. We work on each step with the same team, so the message and the experience stay consistent.",
-  logosLabel: "Who we work with",
-  clients: ["SaaS", "B2B software", "Developer tools", "Tech companies", "Live products"],
+  logosLabel: "Companies we have worked with",
   /** `glyph` is the path of a 100 × 100 mark. */
   items: [
     {

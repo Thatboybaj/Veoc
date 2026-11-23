@@ -19,12 +19,14 @@ export function ProjectHero({ project }: { project: Project }) {
           <Image src={project.image} alt="" fill priority sizes="100vw" className="object-cover" />
         </Reveal>
         <div aria-hidden className="absolute inset-0 bg-linear-to-b from-ink/0 from-58% to-ink to-[77.5%]" />
-        <Reveal onLoad delay={0.2} className="absolute top-[31%] left-1/2 z-[2] -ml-[116px] -mt-[35px]">
-          {/* Anonymised client type, in the slot the client logo used to occupy */}
-          <p className="flex h-[70px] w-[232px] items-center justify-center text-center font-mono text-label text-paper uppercase">
-            {project.client}
-          </p>
-        </Reveal>
+        {!project.coverShowsBrand && (
+          <Reveal onLoad delay={0.2} className="absolute top-[31%] left-1/2 z-[2] -ml-[116px] -mt-[35px]">
+            {/* Anonymised client type, in the slot the client logo used to occupy */}
+            <p className="flex h-[70px] w-[232px] items-center justify-center text-center font-mono text-label text-paper uppercase">
+              {project.client}
+            </p>
+          </Reveal>
+        )}
 
         <div className="relative z-[4] flex flex-col-reverse lg:flex-row lg:items-end">
           <div className="relative flex flex-col gap-3.5 bg-paper px-5 pt-10 lg:min-h-[250px] lg:flex-1 lg:justify-center lg:rounded-tr-4xl lg:pt-[34px] lg:pr-20 lg:pl-[30px]">
@@ -49,7 +51,15 @@ export function ProjectHero({ project }: { project: Project }) {
                   <dt className="rounded-full bg-ink-soft px-4 py-1 font-mono text-label font-light whitespace-nowrap text-paper/50 uppercase">
                     {item.label}
                   </dt>
-                  <dd className="max-w-full text-small leading-[1.4] break-words">{item.value}</dd>
+                  <dd className="max-w-full text-small leading-[1.4] break-words">
+                    {item.href ? (
+                      <a href={item.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 transition-opacity duration-200 hover:opacity-70">
+                        {item.value}
+                      </a>
+                    ) : (
+                      item.value
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>

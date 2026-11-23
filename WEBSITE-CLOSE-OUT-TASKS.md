@@ -1,71 +1,88 @@
-# Veoc Tech — Website Close-Out Tasks
+# Veoc Tech Website Close-Out Tasks
 
-What is left before the site is fully Veoc Tech's own. Each item says what is needed and where it goes. Copy lives in `data/*.ts`; searching those files for `PLACEHOLDER` finds most of these.
+Handover as of 22 November 2026. The site builds and runs, but it should not go live until the items under "Must do before launch" are done.
 
-## 1. Needed from Veoc Tech
+## 1. Run and deploy
 
-### Links
-- [ ] **Booking link** (Calendly, Cal.com or similar). Every "Book an Audit", "Get started" and "Start with an Audit" button currently goes to the contact page. If a booking link is preferred, set it in `data/site.ts` (`cta`), `data/home.ts` (`hero.cta`, `capabilities.cta`, `process.cta`, `pricing.cta`) and `data/digital-brain.ts` (`purchaseHref`).
-- [ ] **Social profiles**: X, LinkedIn, YouTube, Instagram. They currently point at each network's home page. `data/site.ts` → `footer.socials`. Remove any network Veoc Tech does not use.
-- [ ] **Team card links**: the X and GitHub icons on the team hover cards. `data/home.ts` → `teamSocials`.
-- [ ] **Map link** for the studio card on the contact page. `data/contact.ts` → `legacy.office.mapHref`.
+This is a Next.js app, not a folder of static HTML. It needs Node 20.9 or newer and a host such as Vercel, Netlify or a Node server.
 
-### Contact details
-- [ ] **Email address.** `hello@veoctech.com` is a guess. `data/contact.ts` (`contactHero.email`, `legacy.cta`).
-- [ ] **Phone number.** Currently `+00 000 000 0000`. `data/contact.ts` → `contactHero.phone`. Remove the line if no phone should be shown.
-- [ ] **Studio address.** Currently "address to be confirmed". `data/contact.ts` → `legacy.office.address`.
-- [ ] **Legal and privacy emails.** `legal@veoctech.com` and `privacy@veoctech.com` in `data/policies.ts` are guesses.
+```
+npm ci
+npm run build
+npm start
+```
+
+- [ ] **Set the live domain.** Add the environment variable `NEXT_PUBLIC_SITE_URL=https://<domain>` before building. Without it, canonical links, the sitemap, share previews and `llms.txt` all point to `veoctech.com`, which is only an assumed domain.
+- [ ] **Connect the contact form.** It shows a success message but sends nothing. `components/sections/contact/ContactForm.tsx`.
+- [ ] **Connect the newsletter form.** Same issue. `components/Footer.tsx`.
+- [ ] **Add analytics and Search Console**, then submit `/sitemap.xml`.
+
+## 2. Must do before launch
+
+### Contact and links
+- [ ] **Email.** `hello@veoctech.com` is a guess. `data/contact.ts`.
+- [ ] **Phone.** Currently `+00 000 000 0000`. `data/contact.ts`. Remove it if no phone should show.
+- [ ] **Studio address and map link.** `data/contact.ts`.
+- [ ] **Legal and privacy emails.** Both are guesses. `data/policies.ts`.
+- [ ] **Social profiles.** They point to each network's home page. `data/site.ts`, `footer.socials`.
+- [ ] **Team card links.** `data/home.ts`, `teamSocials`.
+- [ ] **Booking link**, if preferred over the contact page. `data/site.ts` (`cta`), `data/home.ts` and `data/digital-brain.ts` (`purchaseHref`).
+
+### Pricing and legal
+- [ ] **Real prices.** All eight figures are illustrative. `data/home.ts`, `pricing.plans`.
+- [ ] **Confirm tier names and inclusions**: Audit, Optimize, Product, Partner.
+- [ ] **Legal review.** Terms and Privacy are still template text with the company name swapped in.
+
+### Client work and claims
+- [ ] **Fanntrax: keep or remove.** The site markets reduced traceability, so being publicly linked to it is a reputational decision. It is listed without its logo. To remove it, delete it from `data/cases/index.ts`.
+- [ ] **Confirm client permission** and NDAs for every case study and logo. Valued Logic is already confirmed.
+- [ ] **Confirm the Certin figures.**
+- [ ] **Confirm the Qypher role and claims.**
+- [ ] **Confirm the tools** listed on Services.
+- [ ] **Confirm rights to the pitch deck photography.**
+
+## 3. Content to replace or confirm
 
 ### Team
-- [ ] **Names and photos for the three role cards**: AI Engineer, Technical Project Manager, Design Engineer. They show a role title and a 3D render for now. `data/home.ts` → `team`. Photos go in `public/media/team/`, portrait, at least 1000×1200.
-- [ ] **A hover quote per person**, one or two sentences. The current ones describe the role.
-- [ ] **Confirm Olayinka's hover quote.** It was written from the project brief, not supplied by him.
-- [ ] **Four small faces on the "4 disciplines, one team" card** in the intro section. Renders for now. `data/home.ts` → `intro.agents.avatars`.
-- [ ] **About page team photo**, very wide (about 2.8:1). Still the template's stock photo. `data/about.ts` → `story.image`.
+- [ ] Names, photos and quotes for AI Engineer, Technical Project Manager and Design Engineer. `data/home.ts`, `team`. Photos go in `public/media/team/`, portrait, at least 1000×1200.
+- [ ] Confirm Olayinka's hover quote, which was written from the brief.
+- [ ] Four small faces on the "4 disciplines, one team" card. `data/home.ts`, `intro.agents.avatars`.
+- [ ] Wide About page team photo, about 2.8:1. `data/about.ts`, `story.image`.
 
 ### Video
-- [ ] **Company / showreel video**, about two minutes. The play button on the home page currently opens a template clip. `data/home.ts` → `showreel.video`. Either an MP4 in `public/media/` or a YouTube link (the dialog would need a small change for an embed).
-- [ ] **Hero card loop**, 4–6 seconds, 3:2, silent. The small "Website Audit" card in the hero plays a template clip. `data/home.ts` → `hero.product.video`.
-- [ ] **Audit walkthrough clip** for the Website Audit page mock. Currently a 7.6 MB stock clip of a person on a call. `data/digital-brain.ts` → `command.mock.video`.
+- [ ] Company or showreel video, about two minutes. `data/home.ts`, `showreel.video`.
+- [ ] Hero card loop, 4 to 6 seconds, 3:2, silent. `data/home.ts`, `hero.product.video`.
+- [ ] Audit walkthrough clip. Currently a 7.6 MB stock clip. `data/digital-brain.ts`, `command.mock.video`.
 
-### Pricing
-- [ ] **Real prices.** All eight figures (four tiers × one-off and retainer) are illustrative. `data/home.ts` → `pricing.plans`.
-- [ ] **Confirm tier names and what each includes**: Audit, Optimize, Product, Partner.
+### Proof and copy
+- [ ] Client testimonials, with permission. The Experiences carousel shows composite problem statements and says so. `data/home.ts`.
+- [ ] Real numbers for the stat cards on Home, About and Audit.
+- [ ] Measured results for case studies, where you can verify them. Retrospectives deliberately report none.
+- [ ] Confirm the founder vision, company story, FAQ answers and six articles.
 
-### Proof
-- [ ] **Client testimonials**, with permission. The "Experiences" carousel shows composite problem statements and says so. `data/home.ts` → `experiences`.
-- [ ] **Real case studies.** The five Work pages describe engagement types with anonymised clients and scope figures, not results. `data/projects.ts`.
-- [ ] **Client logos**, if they can be shown. The hero currently scrolls a list of services instead.
-- [ ] **Real numbers** for the stat cards on the home, About and Audit pages. They currently count ways of working (4 disciplines, 3 levers, 2 engagement models).
-
-### Copy to confirm
-- [ ] **Founder's vision statement** on the home page (`data/home.ts` → `vision`).
-- [ ] **Company story** on the About page (`data/about.ts` → `story.paragraphs`). Written from the brief; the founding details are not Veoc Tech's own words.
-- [ ] **FAQ answers** (`data/home.ts` → `faq`).
-- [ ] **Six articles** (`data/articles.ts`). Author bylines are disciplines; replace with real authors if preferred.
-- [ ] **Terms & Conditions and Privacy Policy.** Still the template's legal text with the company name swapped in. They need a proper legal review before launch.
-
-## 2. Imagery still to replace
-
-Done in the dark 3D-render style: home hero, hero card backdrop, capability art (×3), process art, showreel poster, team role cards, footer. Olayinka's two photos are in.
-
-Still the template's:
-- [ ] Website Audit page: hero background, workspace background, two card backgrounds, and the stock portraits inside the dashboard mock.
-- [ ] About page: team photo. Contact page: hero image and studio card.
-- [ ] Work: index hero, five covers and their galleries (36 images).
-- [ ] Insights: index hero and six article covers.
-- [ ] Stack section on the home page: four third-party AI product icons. Confirm they can be shown, or replace with neutral icons.
+### Imagery still from the template
+- [ ] Website Audit page backgrounds and portraits inside its mock.
+- [ ] About team photo, Contact hero and studio card.
+- [ ] Work index hero and the five playbook pages' covers and galleries.
+- [ ] Insights index hero and six article covers.
+- [ ] Four third-party AI icons in the Stack section. Confirm they can be shown or replace them.
 
 `IMAGERY.md` has the style prompt and the shape each slot needs.
 
-## 3. For whoever puts it on the domain
+### Optional improvements
+- [ ] Vector Valued Logic logo. The current one is upscaled from a small source.
+- [ ] Fix source typos in client screens: Tatizo "Memebr" and "Quartely", Valued Logic "Notificatons". These need new Figma exports.
+- [ ] Add the AI Visibility Check when its zip is ready, on its own page with a teaser on Services.
+- [ ] Remove unused template files from `public/media/`, about 54 MB in total.
+- [ ] Improve mobile load on Home and Services. Largest content took about 4.8 to 4.9 seconds in a throttled slow 4G test. Other tested pages took 1.3 to 2.3 seconds.
 
-- [ ] **Hosting.** This is a Next.js app (App Router). It needs Node hosting such as Vercel or Netlify, or any server that can run `npm run build` and `npm start`. It is not a folder of static HTML.
-- [ ] **Install and run:** `npm install`, then `npm run build` and `npm start`. Node 20 or newer.
-- [ ] **Set the site URL.** Add `metadataBase: new URL("https://<domain>")` to `metadata` in `app/layout.tsx` so share previews resolve.
-- [ ] **Contact form.** It shows a success message but sends nothing. Connect it to an email service or form backend. `components/sections/contact/ContactForm.tsx`.
-- [ ] **Newsletter form** in the footer. Same: not connected. `components/Footer.tsx`.
-- [ ] **Analytics and Search Console**, plus a sitemap and `robots.txt` (neither exists yet).
-- [ ] **Share image.** No Open Graph image is set.
-- [ ] **Compress media.** `public/media/` is about 40 MB, mostly unused template files and the 7.6 MB stock video. Delete what is no longer referenced once images are final.
-- [ ] **Licence.** The layout is the "Spartan AI Agency" Framer template (Delani.pro, via Craftwork), rebuilt in code under Veoc Tech's licence. It must not be redistributed or resold as a template.
+## 4. Already done
+
+- 14 case studies, with 12 client logos on the strips.
+- Home page now features real client work.
+- Sitemap, `robots.txt`, `llms.txt`, canonical links, share tags and structured data across all 34 public pages.
+- Personal data masked in client screens. Raw Figma exports are excluded from this package and must not be published.
+
+## 5. Licence
+
+The layout is the "Spartan AI Agency" Framer template (via Craftwork), rebuilt in code under Veoc Tech's licence for its own project. It must not be published as a template, redistributed as one or resold.

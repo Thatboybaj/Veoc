@@ -5,8 +5,9 @@ import { Services } from "@/components/sections/about/Services";
 import { Story } from "@/components/sections/about/Story";
 import { Experiences } from "@/components/sections/Experiences";
 import { aboutMeta } from "@/data/about";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = aboutMeta;
+export const metadata: Metadata = pageMeta({ ...aboutMeta, path: "/about" });
 
 export default function AboutPage() {
   return (

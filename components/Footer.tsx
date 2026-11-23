@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpIcon } from "@phosphor-icons/react/dist/ssr";
 import { site } from "@/data/site";
 import { Button } from "./ui/Button";
 import { Logo, Wordmark } from "./ui/LogoMark";
@@ -14,7 +15,7 @@ export function Footer() {
   return (
     <>
       <div aria-hidden className="pointer-events-none relative z-0 h-svh lg:h-[calc(100svh-126px)]" />
-      <footer className="fixed inset-0 z-[1] flex h-svh flex-col justify-end overflow-hidden bg-ink px-gutter pb-10 pt-[130px] text-paper lg:pt-[170px]">
+      <footer className="fixed inset-0 z-[1] flex h-svh flex-col justify-end overflow-hidden bg-ink font-display [font-variation-settings:normal] px-gutter pb-10 pt-[130px] text-paper lg:pt-[170px]">
         {/* Background art, faded out towards the bottom */}
         <div
           aria-hidden
@@ -39,7 +40,7 @@ export function Footer() {
                 <Logo className="h-[52px] w-auto" />
               </Link>
               <div className="flex flex-col gap-5">
-                <p className="max-w-[400px] text-body-sm font-light">{f.blurb}</p>
+                <p className="max-w-[400px] font-sans text-body-sm font-light">{f.blurb}</p>
                 <form
                   action="#"
                   className="flex h-[54px] w-full max-w-[400px] items-center gap-2 rounded-[17px] bg-paper/20 p-1.5"
@@ -62,29 +63,35 @@ export function Footer() {
               </div>
             </div>
             <div className="flex flex-col gap-2.5">
-              <p className="font-mono text-label font-light uppercase">{f.followLabel}</p>
-              <ul className="flex gap-2.5">
-                {f.socials.map((s) => (
-                  <li key={s.label}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={s.label}
-                      className="relative flex size-[34px] items-center justify-center rounded-xs bg-paper/10 transition-colors duration-200 before:absolute before:-inset-[5px] hover:bg-paper/25"
-                    >
-                      <SocialIcon name={s.icon} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <p className="text-small font-medium">{f.followLabel}</p>
+              <div className="flex max-w-[400px] items-center justify-between gap-4">
+                <ul className="flex gap-2.5">
+                  {f.socials.map((s) => (
+                    <li key={s.label}>
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={s.label}
+                        className="relative flex size-[34px] items-center justify-center rounded-xs bg-paper/10 transition-colors duration-200 before:absolute before:-inset-[5px] hover:bg-paper/25"
+                      >
+                        <SocialIcon name={s.icon} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a href="#content" className="group flex h-[34px] items-center gap-2 text-small font-medium">
+                  Back to top
+                  <ArrowUpIcon aria-hidden size={16} className="transition-transform duration-300 ease-out-soft group-hover:-translate-y-1" />
+                </a>
+              </div>
             </div>
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-y-8 md:grid-cols-3 lg:flex lg:w-1/2 lg:pr-20">
             {f.columns.map((col) => (
               <div key={col.title} className="flex flex-col gap-5 pl-[17px] lg:w-[200px]">
-                <p className="font-mono text-body font-medium tracking-normal">{col.title}</p>
+                <p className="text-body font-medium tracking-normal">{col.title}</p>
                 <ul>
                   {col.links.map((link) => (
                     <li key={link.label}>

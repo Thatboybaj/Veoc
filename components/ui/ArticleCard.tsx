@@ -8,6 +8,7 @@ export function ArticleCard({ article, flip = false }: { article: Article; flip?
   return (
     <Link
       href={`/articles/${article.slug}`}
+      data-cursor="Read"
       className={`group flex gap-5 rounded-2xl ${flip ? "flex-col lg:flex-col-reverse" : "flex-col"}`}
     >
       <div className="relative h-[260px] overflow-hidden rounded-2xl">
@@ -22,7 +23,7 @@ export function ArticleCard({ article, flip = false }: { article: Article; flip?
       <div className="flex min-h-[370px] flex-col justify-between gap-10 rounded-2xl bg-surface-strong px-6 pt-10 pb-6">
         <div className="flex flex-col gap-[22px]">
           <div className="flex flex-col gap-4">
-            <p className="font-mono text-label font-light uppercase">{article.category}</p>
+            <p className="case-label">{article.category}</p>
             <h3 className="max-w-[350px] text-[1.25rem] leading-[1.4] tracking-[-0.02em]">{article.title}</h3>
           </div>
           <p className="max-w-[380px] text-small font-light">{article.excerpt}</p>

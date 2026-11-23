@@ -40,7 +40,7 @@ function gapAbove(block: PolicyBlock, prev?: PolicyBlock) {
 const headings = {
   section: { Tag: "h2", className: "text-[1.625rem] leading-[1.4] tracking-[-0.01em] font-medium lg:text-h3" },
   sub: { Tag: "h3", className: "text-h4 font-medium" },
-  display: { Tag: "h2", className: "text-h2 font-medium" },
+  display: { Tag: "h2", className: "text-[1.625rem] leading-[1.15] font-medium md:text-h2" },
 } as const;
 
 export function PolicyBody({ policy }: { policy: Policy }) {

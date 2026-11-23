@@ -6,8 +6,9 @@ import { BrainHero } from "@/components/sections/digital-brain/BrainHero";
 import { BrainOverview } from "@/components/sections/digital-brain/BrainOverview";
 import { BrainStats } from "@/components/sections/digital-brain/BrainStats";
 import { BrainUseCases } from "@/components/sections/digital-brain/BrainUseCases";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: meta.title, description: meta.description };
+export const metadata: Metadata = pageMeta({ title: meta.title, description: meta.description, path: "/audit" });
 
 export default function DigitalBrainPage() {
   return (

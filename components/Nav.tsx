@@ -57,9 +57,9 @@ export function Nav() {
         initial={{ opacity: 0, y: -100 }}
         animate={{ opacity: 1, y: 0 }}
         transition={enter}
-        className="fixed left-[30px] top-[30px] z-10 hidden lg:block"
+        className="fixed left-[30px] top-[30px] z-10 hidden font-display [font-variation-settings:normal] lg:block"
       >
-        <nav aria-label="Main" className="flex items-center gap-6 rounded-full bg-paper p-[5px] pr-[26px]">
+        <nav aria-label="Main" className="flex items-center gap-6 rounded-full bg-paper p-[5px] pr-[26px] shadow-[0_0_0_1px_rgb(26_26_26/0.08)]">
           <Link href="/" aria-label={`${site.name} home`} className="block rounded-full">
             <Logo className="mx-2.5 h-[30px] w-auto" />
           </Link>
@@ -82,7 +82,7 @@ export function Nav() {
         initial={{ opacity: 0, y: -100 }}
         animate={{ opacity: 1, y: 0 }}
         transition={enter}
-        className="fixed right-[30px] top-[30px] z-10 hidden lg:block"
+        className="fixed right-[30px] top-[30px] z-10 hidden rounded-full font-display shadow-[0_0_0_1px_rgb(26_26_26/0.08)] [font-variation-settings:normal] lg:block"
       >
         <Button href={site.cta.href} variant="light" size="sm">
           {site.cta.label}
@@ -95,10 +95,10 @@ export function Nav() {
         initial={{ opacity: 0, y: -100 }}
         animate={{ opacity: 1, y: 0 }}
         transition={enter}
-        className="fixed inset-x-5 top-5 z-10 lg:hidden"
+        className="fixed inset-x-5 top-5 z-10 font-display [font-variation-settings:normal] lg:hidden"
       >
         <div ref={panel} className="relative">
-          <div className="flex items-center justify-between rounded-2xl bg-paper p-[5px] pr-4">
+          <div className="flex items-center justify-between rounded-2xl bg-paper p-[5px] pr-4 shadow-[0_0_0_1px_rgb(26_26_26/0.08)]">
             <Link href="/" aria-label={`${site.name} home`} className="block rounded-full">
               <Logo className="mx-2.5 h-[30px] w-auto" />
             </Link>

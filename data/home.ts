@@ -10,7 +10,7 @@ export const hero = {
   titleMuted: "Websites that convert.",
   title: "Products that retain.",
   body: "Design engineering for SaaS and software teams: audits, conversion, SEO and AEO, shipped by one team.",
-  cta: { label: "See Our Work", href: "/project" },
+  cta: { label: "Explore Our Services", href: "/services" },
   /** Background wall of shipped work (public/media/work), spread over four columns */
   wall: [
     media("work/countersign-cover.jpg"),

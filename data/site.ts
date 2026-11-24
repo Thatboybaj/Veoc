@@ -24,8 +24,8 @@ export const site = {
     { label: "Studio", href: "/about" },
   ] satisfies NavLink[],
   calendly,
-  /** Nav button (desktop and mobile menu): books a 30-minute audit call directly */
-  cta: { label: "Book an Audit", href: calendly },
+  /** Nav button (desktop and mobile menu): books a 30-minute call directly */
+  cta: { label: "Book a Call", href: calendly },
   news: {
     tag: "//VEOC",
     text: "Now booking website audits and design engineering retainers for SaaS and software teams. Start with an audit, then keep us on to ship the roadmap: conversion, search and retention work on a regular release cadence.",

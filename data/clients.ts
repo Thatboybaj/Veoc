@@ -20,7 +20,7 @@ const client = (slug: string, name: string, category: string, width: number, hei
 export const clients: Client[] = [
   client("certin", "Certin", "Website Design", 696, 168),
   client("circle", "Circle", "Website Design", 276, 100),
-  client("scaleon", "Scaleon", "Product Design", 893, 133),
+  client("scaleon", "Scaleon", "Product Design", 764, 85),
   client("tatizo", "Tatizo", "Product Design", 800, 183),
   client("valued-logic", "Valued Logic", "Product Design", 687, 141),
   client("letdem", "LetDem", "Mobile App Design", 371, 81),

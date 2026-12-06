@@ -1,5 +1,6 @@
 import type { CaseProcess as Process } from "@/data/projects";
 import { Reveal } from "../../ui/Reveal";
+import { noOrphan } from "@/lib/text";
 
 /** Process board: one column per stage, stepping down on desktop. Used by app and website case studies. */
 export function CaseProcess({ data, eyebrow, tone }: { data: Process; eyebrow: string; tone: "dark" | "light" }) {
@@ -10,7 +11,7 @@ export function CaseProcess({ data, eyebrow, tone }: { data: Process; eyebrow: s
         <p className="font-mono text-label font-light uppercase opacity-60">{eyebrow}</p>
       </Reveal>
       <Reveal className="grid gap-5 lg:grid-cols-2 lg:gap-10">
-        <h2 className="max-w-[640px] text-h2 font-medium">{data.title}</h2>
+        <h2 className="max-w-[640px] text-h2 font-medium">{noOrphan(data.title)}</h2>
         <p className={`max-w-[36em] self-end text-body font-light ${dark ? "text-paper/75" : "text-ink/75"}`}>{data.body}</p>
       </Reveal>
       <ol className="grid gap-2.5 md:grid-cols-2 lg:grid-cols-4">

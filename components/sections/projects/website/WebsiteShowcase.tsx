@@ -2,6 +2,7 @@ import type { WebsiteCase } from "@/data/projects";
 import { Button } from "../../../ui/Button";
 import { Pic } from "../../../ui/Pic";
 import { Reveal } from "../../../ui/Reveal";
+import { noOrphan } from "@/lib/text";
 import { SHOT_QUALITY } from "@/lib/image";
 
 const eyebrow = "font-mono text-label font-light uppercase opacity-60";
@@ -14,7 +15,7 @@ export function WebsiteShowcase({ data }: { data: WebsiteCase }) {
         <Reveal className="grid gap-5 lg:grid-cols-[1fr_2fr]">
           <div className="flex flex-col gap-3">
             <p className={eyebrow}>{data.concepts.label}</p>
-            <h2 className="text-h2 font-medium">{data.concepts.title}</h2>
+            <h2 className="text-h2 font-medium">{noOrphan(data.concepts.title)}</h2>
           </div>
           <p className="max-w-[40em] self-end text-body font-light">{data.concepts.body}</p>
         </Reveal>
@@ -28,7 +29,7 @@ export function WebsiteShowcase({ data }: { data: WebsiteCase }) {
           <Reveal className="grid gap-5 lg:grid-cols-[1fr_2fr]">
             <div className="flex flex-col gap-3">
               <p className={eyebrow}>{section.label}</p>
-              <h2 className="text-h2 font-medium">{section.title}</h2>
+              <h2 className="text-h2 font-medium">{noOrphan(section.title)}</h2>
             </div>
             <p className="max-w-[40em] self-end text-body font-light">{section.body}</p>
           </Reveal>

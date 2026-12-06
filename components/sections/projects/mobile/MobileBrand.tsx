@@ -3,6 +3,7 @@ import { SHOT_QUALITY } from "@/lib/image";
 import type { MobileCase } from "@/data/projects";
 import { Reveal } from "../../../ui/Reveal";
 import { CaseLabel } from "./CaseLabel";
+import { noOrphan } from "@/lib/text";
 
 /** Logo story with app-icon tiles on brand, dark and tinted grounds. */
 export function MobileBrand({ data, index, client }: { data: MobileCase; index: number; client: string }) {
@@ -10,7 +11,7 @@ export function MobileBrand({ data, index, client }: { data: MobileCase; index: 
     <section className="flex flex-col gap-10 px-gutter pb-[100px] lg:pb-[150px]">
       <CaseLabel index={index}>{data.brand.label}</CaseLabel>
       <Reveal className="mx-auto flex max-w-[760px] flex-col items-center gap-5 text-center">
-        <h2 className="text-h2 font-medium">{data.brand.title}</h2>
+        <h2 className="text-h2 font-medium">{noOrphan(data.brand.title)}</h2>
         <p className="text-body font-light text-paper/75">{data.brand.body}</p>
       </Reveal>
       <div className="grid gap-2.5 md:grid-cols-3">

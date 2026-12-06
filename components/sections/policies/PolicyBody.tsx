@@ -1,5 +1,6 @@
 import type { Policy, PolicyBlock, Rich } from "@/data/policies";
 import { Reveal } from "../../ui/Reveal";
+import { noOrphan } from "@/lib/text";
 
 /** Reading measure: ~70 characters of 16px body copy. */
 const measure = "max-w-[70ch]";
@@ -54,7 +55,7 @@ export function PolicyBody({ policy }: { policy: Policy }) {
               const { Tag, className } = headings[block.level];
               return (
                 <Tag key={i} className={`${className} ${gap}`}>
-                  {block.text}
+                  {noOrphan(block.text)}
                 </Tag>
               );
             }

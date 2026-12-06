@@ -3,6 +3,7 @@ import { SHOT_QUALITY } from "@/lib/image";
 import type { MobileCase, Project } from "@/data/projects";
 import { PhoneFrame } from "../../../ui/PhoneFrame";
 import { Reveal } from "../../../ui/Reveal";
+import { noOrphan } from "@/lib/text";
 
 const tilt = [
   "-rotate-[10deg] translate-y-[12%] translate-x-[14%]",
@@ -24,7 +25,7 @@ export function MobileHero({ project, data }: { project: Project; data: MobileCa
                 <p className="case-label">{project.category}</p>
               </Reveal>
               <Reveal onLoad delay={0.3}>
-                <h1 className="max-w-[560px] text-h1 font-medium">{project.title}</h1>
+                <h1 className="max-w-[560px] text-h1 font-medium max-md:text-[clamp(1.75rem,9vw,2.8125rem)]">{noOrphan(project.title)}</h1>
               </Reveal>
               <Reveal onLoad delay={0.4}>
                 <p className="max-w-[460px] text-body">{project.summary}</p>

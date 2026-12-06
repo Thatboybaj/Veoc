@@ -4,6 +4,7 @@ import { DesktopFrame } from "../../../ui/DesktopFrame";
 import { PhoneFrame } from "../../../ui/PhoneFrame";
 import { Reveal } from "../../../ui/Reveal";
 import { CaseLabel } from "../mobile/CaseLabel";
+import { noOrphan } from "@/lib/text";
 import { SHOT_QUALITY } from "@/lib/image";
 
 const INK = "#1a1a1a";
@@ -34,7 +35,7 @@ export function ProductStates({ data, index }: { data: ProductCase["states"]; in
     <section className="flex flex-col gap-10 px-gutter py-[80px] lg:py-[120px]">
       <CaseLabel index={index}>{data.label}</CaseLabel>
       <Reveal className="grid gap-5 lg:grid-cols-2 lg:gap-10">
-        <h2 className="max-w-[640px] text-h2 font-medium">{data.title}</h2>
+        <h2 className="max-w-[640px] text-h2 font-medium">{noOrphan(data.title)}</h2>
         <p className="max-w-[36em] self-end text-body font-light text-ink/75">{data.body}</p>
       </Reveal>
       <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
@@ -56,13 +57,13 @@ export function ProductSystem({ data, index }: { data: ProductCase["system"]; in
     <section className="flex flex-col gap-8 px-gutter pb-[100px] lg:pb-[150px]">
       <CaseLabel index={index}>{data.label}</CaseLabel>
       <Reveal>
-        <h2 className="max-w-[760px] text-h2 font-medium">{data.title}</h2>
+        <h2 className="max-w-[760px] text-h2 font-medium">{noOrphan(data.title)}</h2>
       </Reveal>
       <div className="grid gap-2.5 lg:grid-cols-2">
         {data.typeFamily && (
           <Reveal className="flex flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-(--case-tint) p-6 lg:p-8">
             <div className="flex flex-col gap-2">
-              <h3 className="text-h3 font-medium">{data.typeFamily}</h3>
+              <h3 className="text-h3 font-medium">{noOrphan(data.typeFamily)}</h3>
               <p className="max-w-[34em] text-small text-ink/80">{data.typeNote}</p>
             </div>
             {data.specimen && (
@@ -109,7 +110,7 @@ export function ProductResponsive({ data, index }: { data: ProductCase["responsi
     <section className="mx-(--frame) flex flex-col gap-10 rounded-2xl bg-(--case-deep) px-[calc(var(--gutter)-var(--frame))] py-[64px] text-paper lg:py-[100px]">
       <CaseLabel index={index}>{data.label}</CaseLabel>
       <Reveal className="grid gap-5 lg:grid-cols-2 lg:gap-10">
-        <h2 className="max-w-[640px] text-h2 font-medium">{data.title}</h2>
+        <h2 className="max-w-[640px] text-h2 font-medium">{noOrphan(data.title)}</h2>
         <p className="max-w-[36em] self-end text-body font-light text-paper/85">{data.body}</p>
       </Reveal>
       <ul className="flex flex-col gap-12 lg:gap-20">

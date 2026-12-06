@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Retrospective } from "@/data/projects";
 import { Pic } from "../../ui/Pic";
 import { Reveal } from "../../ui/Reveal";
+import { noOrphan } from "@/lib/text";
 import { SHOT_QUALITY } from "@/lib/image";
 
 type Tone = "light" | "dark";
@@ -117,7 +118,7 @@ export function CaseRetrospective({ data, tone }: CaseRetrospectiveProps) {
 
       <Chapter index={1} name="The problem" tone={tone}>
         <Reveal className="flex flex-col gap-5">
-          <h3 className="max-w-[24em] text-h3 font-medium">{data.problem.title}</h3>
+          <h3 className="max-w-[24em] text-h3 font-medium">{noOrphan(data.problem.title)}</h3>
           <p className={`max-w-[42em] text-body-lg font-light ${t.muted}`}>{data.problem.body}</p>
         </Reveal>
       </Chapter>
@@ -141,7 +142,7 @@ export function CaseRetrospective({ data, tone }: CaseRetrospectiveProps) {
 
       <Chapter index={3} name="Theoretical approach" tone={tone}>
         <Reveal className="flex flex-col gap-4">
-          <h3 className="max-w-[24em] text-h3 font-medium">{data.approach.title}</h3>
+          <h3 className="max-w-[24em] text-h3 font-medium">{noOrphan(data.approach.title)}</h3>
           <p className={`max-w-[42em] text-body font-light ${t.muted}`}>{data.approach.body}</p>
         </Reveal>
         <ol className="mt-8 lg:mt-10">

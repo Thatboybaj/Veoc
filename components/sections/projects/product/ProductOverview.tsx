@@ -3,6 +3,7 @@ import { SHOT_QUALITY } from "@/lib/image";
 import type { ProductCase, Project } from "@/data/projects";
 import { Reveal } from "../../../ui/Reveal";
 import { CaseLabel } from "../mobile/CaseLabel";
+import { noOrphan } from "@/lib/text";
 
 /** About statement, file-derived counts, then the product's modules as a numbered index. */
 export function ProductOverview({ project, data, modulesIndex }: { project: Project; data: ProductCase; modulesIndex: number }) {
@@ -46,7 +47,7 @@ export function ProductOverview({ project, data, modulesIndex }: { project: Proj
         <section className="flex flex-col gap-10 px-gutter pb-[100px] lg:pb-[150px]">
           <CaseLabel index={modulesIndex}>{modules.label}</CaseLabel>
           <Reveal className="grid gap-5 lg:grid-cols-2 lg:gap-10">
-            <h2 className="max-w-[640px] text-h2 font-medium">{modules.title}</h2>
+            <h2 className="max-w-[640px] text-h2 font-medium">{noOrphan(modules.title)}</h2>
             {modules.body && <p className="max-w-[36em] self-end text-body font-light text-ink/75">{modules.body}</p>}
           </Reveal>
           <ol className="grid border-t border-ink/15 md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">

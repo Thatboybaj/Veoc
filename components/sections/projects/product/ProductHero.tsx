@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ProductCase, Project } from "@/data/projects";
 import { DesktopFrame } from "../../../ui/DesktopFrame";
 import { Reveal } from "../../../ui/Reveal";
+import { noOrphan } from "@/lib/text";
 
 /** Deep client-colored hero with the product window rising out of it, then the project facts. */
 export function ProductHero({ project, data }: { project: Project; data: ProductCase }) {
@@ -21,7 +22,7 @@ export function ProductHero({ project, data }: { project: Project; data: Product
           </Reveal>
           <div className="grid gap-5 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-end lg:gap-10">
             <Reveal onLoad delay={0.1}>
-              <h1 className="max-w-[900px] text-h1 font-medium">{project.title}</h1>
+              <h1 className="max-w-[900px] text-h1 font-medium max-md:text-[clamp(1.75rem,9vw,2.8125rem)]">{noOrphan(project.title)}</h1>
             </Reveal>
             <Reveal onLoad delay={0.2} className="flex flex-col items-start gap-4">
               <span className="rounded-full bg-paper/12 px-4 py-1.5 case-label">{project.category}</span>

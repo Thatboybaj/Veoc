@@ -1,25 +1,23 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { PlayIcon, TimerIcon, XIcon } from "@phosphor-icons/react";
-import { showreel } from "@/data/home";
+import { showreel, workReel } from "@/data/home";
 import { LogoMark } from "../ui/LogoMark";
 import { Reveal } from "../ui/Reveal";
+import { WorkReel } from "../ui/WorkReel";
 
-/** Full-bleed video poster. The play button opens the film in a native <dialog>. */
+/** Full-bleed poster. The play button opens the work reel in a native <dialog>. */
 export function Showreel() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
 
   const open = () => {
     dialog.current?.showModal();
-    video.current?.play().catch(() => {});
+    setPlaying(true);
   };
-  const close = () => {
-    video.current?.pause();
-    dialog.current?.close();
-  };
+  const close = () => dialog.current?.close();
 
   return (
     <section className="relative flex h-[802px] flex-col justify-between overflow-hidden bg-ink px-gutter py-[100px] text-paper lg:h-[855px]">
@@ -32,6 +30,8 @@ export function Showreel() {
         sizes="100vw"
         className="object-cover"
       />
+      {/* Work stills carry their own captions; dim them so the section copy leads */}
+      <div aria-hidden className="absolute inset-0 bg-ink/60" />
 
       <Reveal className="relative z-[8] flex flex-col-reverse items-start justify-between gap-6 lg:flex-row">
         <p className="max-w-[380px] text-body font-light">{showreel.body}</p>
@@ -57,17 +57,25 @@ export function Showreel() {
 
       <dialog
         ref={dialog}
-        onClose={() => video.current?.pause()}
+        onClose={() => setPlaying(false)}
         onClick={(e) => e.target === e.currentTarget && close()}
-        aria-label="Showreel video"
+        aria-label="Showreel"
         className="m-auto w-[min(92vw,1100px)] rounded-2xl bg-ink p-0 text-paper backdrop:bg-ink/80 backdrop:backdrop-blur-sm"
       >
-        <video ref={video} src={showreel.video} controls loop playsInline preload="none" className="aspect-video w-full rounded-2xl object-cover" />
+        {playing && (
+          <WorkReel
+            frames={workReel}
+            sizes="(min-width: 1200px) 1100px, 92vw"
+            captions
+            controls
+            className="aspect-[4/3] w-full rounded-2xl md:aspect-video"
+          />
+        )}
         <button
           type="button"
           onClick={close}
-          aria-label="Close video"
-          className="absolute right-3 top-3 flex size-11 items-center justify-center rounded-full bg-ink/70"
+          aria-label="Close showreel"
+          className="absolute right-3 top-3 z-10 flex size-11 items-center justify-center rounded-full bg-ink/70"
         >
           <XIcon aria-hidden size={20} />
         </button>

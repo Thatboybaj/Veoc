@@ -23,7 +23,7 @@ export function ContactHero() {
           <div aria-hidden className="absolute inset-0 bg-ink/40" />
         </Reveal>
         <Reveal onLoad delay={0.2} className="relative">
-          <h1 className="max-w-[440px] text-h1 font-medium text-wrap">{contactHero.title}</h1>
+          <h1 className="max-w-[620px] text-h1 font-medium">{contactHero.title}</h1>
         </Reveal>
         <Reveal onLoad delay={0.3} className="relative flex flex-col items-start">
           <a
@@ -45,7 +45,7 @@ export function ContactHero() {
       {/* Form panel */}
       <div className="order-1 ml-auto flex w-full flex-col gap-10 px-2.5 pt-[120px] pb-[100px] max-w-[500px] lg:order-2 lg:w-[500px] lg:shrink-0 lg:pt-[121px] lg:pr-10 lg:pl-[34px]">
         <Reveal onLoad delay={0.4} className="flex flex-col gap-5">
-          <h2 className="text-h2 font-medium text-wrap">{contactForm.title}</h2>
+          <h2 className="text-h2 font-medium">{contactForm.title}</h2>
           <p className="text-body font-light">{contactForm.body}</p>
         </Reveal>
         <Reveal onLoad delay={0.5}>

@@ -10,7 +10,7 @@ export function ServicesTeam({ caseCount }: { caseCount: number }) {
     <section aria-label={servicesTeam.label} className="flex flex-col gap-12 bg-paper px-gutter pb-[90px] lg:gap-16 lg:pb-[140px]">
       <div className="flex flex-col gap-5">
         <p className="case-label text-ink/65">{servicesTeam.label}</p>
-        <ScrollText as="h2" text={servicesTeam.statement} litUntil={0} className="max-w-[1000px] text-lead font-medium text-wrap" />
+        <ScrollText as="h2" text={servicesTeam.statement} litUntil={0} className="max-w-[1000px] text-lead font-medium" />
       </div>
       <Reveal>
         <ul className="flex flex-wrap gap-2" aria-label="Disciplines">

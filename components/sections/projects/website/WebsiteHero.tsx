@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Project, WebsiteCase } from "@/data/projects";
 import { BrowserFrame } from "../../../ui/BrowserFrame";
 import { Reveal } from "../../../ui/Reveal";
+import { noOrphan } from "@/lib/text";
 import { SHOT_QUALITY } from "@/lib/image";
 
 /** Dark hero: breadcrumb, title, service chip and a browser preview, then the project facts. */
@@ -18,7 +19,7 @@ export function WebsiteHero({ project, data }: { project: Project; data: Website
             </nav>
           </Reveal>
           <Reveal onLoad delay={0.1}>
-            <h1 className="max-w-[860px] text-h1 font-medium">{project.title}</h1>
+            <h1 className="max-w-[860px] text-h1 font-medium max-md:text-[clamp(1.75rem,9vw,2.8125rem)]">{noOrphan(project.title)}</h1>
           </Reveal>
           <Reveal onLoad delay={0.2}>
             <span className="rounded-full bg-paper/12 px-4 py-1.5 case-label">{project.category}</span>

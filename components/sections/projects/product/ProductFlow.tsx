@@ -3,6 +3,7 @@ import { DesktopFrame } from "../../../ui/DesktopFrame";
 import { PhoneFrame } from "../../../ui/PhoneFrame";
 import { Reveal } from "../../../ui/Reveal";
 import { CaseLabel } from "../mobile/CaseLabel";
+import { noOrphan } from "@/lib/text";
 
 type Flow = ProductCase["flows"][number];
 
@@ -15,7 +16,7 @@ export function ProductFlow({ flow, index, tinted }: { flow: Flow; index: number
       <div className={`flex flex-col gap-8 ${tinted ? "px-[calc(var(--gutter)-var(--frame))]" : "px-gutter"}`}>
         <CaseLabel index={index}>{flow.label}</CaseLabel>
         <Reveal className="grid gap-5 lg:grid-cols-2 lg:gap-10">
-          <h2 className="text-h2 font-medium">{flow.title}</h2>
+          <h2 className="text-h2 font-medium">{noOrphan(flow.title)}</h2>
           <p className="max-w-[36em] self-end text-body font-light text-ink/80">{flow.body}</p>
         </Reveal>
         {flow.steps && flow.steps.length > 0 && (

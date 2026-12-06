@@ -3,6 +3,7 @@ import type { MobileCase } from "@/data/projects";
 import { readableOn } from "@/lib/contrast";
 import { Reveal } from "../../../ui/Reveal";
 import { CaseLabel } from "./CaseLabel";
+import { noOrphan } from "@/lib/text";
 import { SHOT_QUALITY } from "@/lib/image";
 
 export function MobileSystem({ data, index }: { data: MobileCase; index: number }) {
@@ -11,7 +12,7 @@ export function MobileSystem({ data, index }: { data: MobileCase; index: number 
     <section className="flex flex-col gap-10 px-gutter pb-[100px] lg:pb-[150px]">
       <CaseLabel index={index}>{s.colorsLabel}</CaseLabel>
       <Reveal className="mx-auto flex max-w-[680px] flex-col items-center gap-5 text-center">
-        <h2 className="text-h2 font-medium">{s.colorsTitle}</h2>
+        <h2 className="text-h2 font-medium">{noOrphan(s.colorsTitle)}</h2>
         <p className="text-body font-light text-paper/75">{s.colorsBody}</p>
       </Reveal>
       <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-8">
@@ -34,7 +35,7 @@ export function MobileSystem({ data, index }: { data: MobileCase; index: number 
         <CaseLabel index={index + 1}>{s.typeLabel}</CaseLabel>
         <Reveal className="grid items-center gap-8 rounded-2xl bg-paper p-6 text-ink lg:grid-cols-[1fr_1.4fr] lg:gap-14 lg:p-12">
           <div className="flex flex-col gap-3">
-            <h2 className="text-h2 font-medium">{s.typeFamily}</h2>
+            <h2 className="text-h2 font-medium">{noOrphan(s.typeFamily)}</h2>
             <p className="font-mono text-label uppercase">{s.typeWeights}</p>
             <p className="max-w-[32em] text-small">{s.typeBody}</p>
           </div>

@@ -9,7 +9,7 @@ export const playbooks: Project[] = [
     client: "B2B SaaS, Series A",
     title: "Website Conversion Audit",
     category: "Website Audit",
-    image: media("sZxYLpvH56E3RznKPcnAPYlPvo.jpg"),
+    image: media("work/audit-agent-cover.jpg"),
     stats: [
       {
         value: "40+",
@@ -89,16 +89,16 @@ export const playbooks: Project[] = [
     challenge: "Most live software companies know their website underperforms but cannot say exactly where. Traffic arrives, some of it converts, and the reasons stay vague. This engagement starts by reading the site the way a buyer does, then the way a search crawler does, then the way an engineer does. We map each page to the job it has in the funnel, check whether the message, layout and performance support that job, and note every place a visitor has to work harder than they should to take the next step.",
     gallery: [
       {
-        src: media("UNV3FJuJ7cR6G2cJF6WkZu3s2K0.jpg"),
-        alt: "Annotated landing page wireframe on a dark desk monitor"
+        src: media("work/audit-agent-desktop.jpg"),
+        alt: "Website Audit Agent: enter a URL and get a scored audit across ten areas"
       },
       {
-        src: media("pquM34ztB7E9u6Ai2dPof99Q87w.jpg"),
-        alt: "Funnel diagram with drop-off points marked on a whiteboard"
+        src: media("work/countersign-inspector.jpg"),
+        alt: "Countersign Inspector: paste an email and get a verdict in fifteen seconds"
       },
       {
-        src: media("cp2EZlYQ3UIQaOwrfuuhXrI298.jpg"),
-        alt: "Wide view of a spreadsheet of audit findings sorted by impact and effort"
+        src: media("work/sable-cover.jpg"),
+        alt: "Sable Records record label homepage"
       }
     ],
     approach: [
@@ -106,8 +106,8 @@ export const playbooks: Project[] = [
       "The second week is turning observations into decisions. Each finding gets a short description, an annotated screenshot, an impact and effort score, and a recommended fix written specifically enough to become a ticket. We group them into quick wins, structural changes and items that need a test before anyone commits. The deliverable is a document and a walkthrough call with the people who will do the work. Some clients take the list and ship it themselves; others ask us to implement the first batch. Either way the audit is written to stand on its own."
     ],
     feature: {
-      src: media("UZ00hcxiHyjCdvBXIRv12krO0M.jpg"),
-      alt: "Full-width pricing page mockup with numbered audit annotations"
+      src: media("work/audit-agent-reports.jpg"),
+      alt: "Audit report pages laid out in a spread, with scores and ranked fixes"
     },
     highlights: [
       "Every page is judged against one question: what should a visitor do next, and does the page make that obvious? Findings that don’t answer it are left out.",
@@ -121,12 +121,12 @@ export const playbooks: Project[] = [
     },
     closing: [
       {
-        src: media("eMzyhpdgVN6qrbIlRCssUI4o.jpg"),
-        alt: "Mobile and desktop versions of a signup page side by side with spacing notes"
+        src: media("work/countersign-evidence.jpg"),
+        alt: "Countersign evidence view marking the tells in a suspicious payment email"
       },
       {
-        src: media("d4zuS1IxU1tTpufFiSUqZLYmRQA.jpg"),
-        alt: "Printed audit report open to a prioritized list of fixes"
+        src: media("work/verdant-hero.jpg"),
+        alt: "Verdant homepage hero, “Building ideas that transform”, on a desktop monitor"
       }
     ]
   },
@@ -136,7 +136,7 @@ export const playbooks: Project[] = [
     client: "Developer-tools SaaS, Series B",
     title: "SEO & AEO Demand Program",
     category: "SEO & AEO",
-    image: media("4GMiBYbu9SI4dXo9ENcqlNA.jpg"),
+    image: media("work/ask-bright-cover.jpg"),
     stats: [
       {
         value: "12 wk",
@@ -216,16 +216,16 @@ export const playbooks: Project[] = [
     challenge: "Software companies often have a capable product and a website that explains it only to people who already know what it is. Demand from search goes to competitors with thinner products and better pages, and AI answer engines repeat whatever those pages say. This engagement begins by listing the questions a buyer asks before they know the product’s name, then checking what currently answers them. The gap between those two lists, more than a keyword volume report, sets the plan for the first quarter.",
     gallery: [
       {
-        src: media("imunCWYXtyK7SBq21Kb23SkaM.jpg"),
-        alt: "Topic map of buyer questions grouped into clusters on a dark screen"
+        src: media("work/verdant-hero.jpg"),
+        alt: "Verdant homepage hero, “Building ideas that transform”, on a desktop monitor"
       },
       {
-        src: media("cp2EZlYQ3UIQaOwrfuuhXrI298.jpg"),
-        alt: "AI answer engine response citing a product comparison page"
+        src: media("work/ask-bright-chat.jpg"),
+        alt: "Ask Bright suggested questions and an answer on two phones"
       },
       {
-        src: media("XvWrfSfjUlZdDOxgmjNz9Wsqf5o.jpg"),
-        alt: "Wide editorial calendar showing a quarter of planned pages and updates"
+        src: media("work/sable-release.jpg"),
+        alt: "Sable Records new release page"
       }
     ],
     approach: [
@@ -233,8 +233,8 @@ export const playbooks: Project[] = [
       "From there the program runs on a monthly rhythm. We write, design and ship a set of pages, update older ones that have drifted, and review the tracked queries and prompts to see what moved. For answer engines we pay attention to how a page states facts: direct answers near the top, consistent naming, comparison tables, and claims a model can quote without guessing. Each quarter ends with a review of what was shipped and what the data suggests, and the next quarter’s plan is adjusted accordingly."
     ],
     feature: {
-      src: media("6UZ4yPZS2E3Li35ELCGacnTYWY.jpg"),
-      alt: "Full-width search results page beside the matching product guide layout"
+      src: media("work/verdant-services.jpg"),
+      alt: "Verdant services section on a laptop, with the mobile homepage beside it"
     },
     highlights: [
       "Topics come from buyer questions found in sales calls, support threads and communities. Keyword tools are used to size them, not to invent them.",
@@ -248,12 +248,12 @@ export const playbooks: Project[] = [
     },
     closing: [
       {
-        src: media("t0QmrglX7KgGlAHnD5GGyuUIbro.jpg"),
-        alt: "Structured data markup next to the rendered article it describes"
+        src: media("work/ask-bright-answer.jpg"),
+        alt: "Ask Bright answering a question with a cited source"
       },
       {
-        src: media("cp6MYA258aPgidrgifHv9i8L7KE.jpg"),
-        alt: "Monthly review document listing shipped pages and tracked queries"
+        src: media("work/audit-agent-desktop.jpg"),
+        alt: "Website Audit Agent: enter a URL and get a scored audit across ten areas"
       }
     ]
   },
@@ -263,7 +263,7 @@ export const playbooks: Project[] = [
     client: "Product-led SaaS, live product",
     title: "Retention UX Rework",
     category: "Product UI/UX",
-    image: media("0g3E5eja3ueYAXkITtsy9quyYo.jpg"),
+    image: media("work/verdant-cover.jpg"),
     stats: [
       {
         value: "5",
@@ -343,16 +343,16 @@ export const playbooks: Project[] = [
     challenge: "A product that is already live carries its history in the interface: features added at different times, patterns that almost match, an onboarding flow written for an earlier version. New users get lost before they reach the part that makes the product worth keeping. This engagement starts with a user experience audit of the existing product. We trace the path from signup to the first useful result, watch how current users move through their regular tasks, and mark each point where the interface asks for more effort than the task deserves.",
     gallery: [
       {
-        src: media("EjeQMWXEeTI99jEBOmESbMHUr4.jpg"),
-        alt: "Onboarding flow mapped as connected screens with friction points flagged"
+        src: media("work/sable-release.jpg"),
+        alt: "Sable Records new release page"
       },
       {
-        src: media("0L6Fad5hZHnkJ6YROeIoeOM9k.jpg"),
-        alt: "Before and after of a product dashboard with simplified navigation"
+        src: media("work/countersign-inspector.jpg"),
+        alt: "Countersign Inspector: paste an email and get a verdict in fifteen seconds"
       },
       {
-        src: media("gO7oqH62CdjjxnyUBSU5GJTvFnk.jpg"),
-        alt: "Wide view of a component library with buttons, forms and empty states"
+        src: media("work/sable-catalog.jpg"),
+        alt: "Sable Records catalog page with vinyl release artwork"
       }
     ],
     approach: [
@@ -360,8 +360,8 @@ export const playbooks: Project[] = [
       "Release is planned from the start. Changes are grouped into phases, shipped behind feature flags and checked against agreed product metrics before the next phase goes out. We either build in the client’s codebase alongside their engineers or hand over production-ready components and specs, depending on how the team prefers to work. Each phase closes with a short review of what the data and support inbox are saying, and anything that needs adjusting is fixed before moving on. The final handover covers the updated components, the reasoning behind each change and a list of what we would look at next."
     ],
     feature: {
-      src: media("QqYLnwkJ5QoFQX1B8sqqvDmywrs.jpg"),
-      alt: "Full-width product screen showing a redesigned first-run checklist"
+      src: media("work/lentisca-honey.jpg"),
+      alt: "Lentisca thyme honey product page on a laptop and phone"
     },
     highlights: [
       "The audit covers the product as it is used, through recorded sessions and interviews, not as it was specified.",
@@ -375,12 +375,12 @@ export const playbooks: Project[] = [
     },
     closing: [
       {
-        src: media("lAOgSTgCaHIdhC20Vvwr2gUJtQ.jpg"),
-        alt: "Settings screen redesign with clear grouping and inline help text"
+        src: media("work/lentisca-mobile.jpg"),
+        alt: "Lentisca mobile homepage with product jars"
       },
       {
-        src: media("zc5Nv5mvxNyf78zyPp8zfp84cM.jpg"),
-        alt: "Release plan board with three phases and feature flags listed"
+        src: media("work/ask-bright-chat.jpg"),
+        alt: "Ask Bright suggested questions and an answer on two phones"
       }
     ]
   },
@@ -390,7 +390,7 @@ export const playbooks: Project[] = [
     client: "Tech company, operations team",
     title: "Internal Tool Build",
     category: "Custom Solutions",
-    image: media("ZK0k9kMGgE21P7r3puSMYZ8548.jpg"),
+    image: media("work/countersign-cover.jpg"),
     stats: [
       {
         value: "6 wk",
@@ -470,16 +470,16 @@ export const playbooks: Project[] = [
     challenge: "Growing software companies run a surprising amount of their operations on spreadsheets, shared inboxes and admin panels nobody designed. The work gets done, but it depends on a few people remembering the right steps in the right order. This engagement starts by sitting with those people. We document the process as it actually happens, including the workarounds, and identify which steps need a person’s judgment and which are just copying information between systems. That distinction decides what the tool should do and what it should leave alone.",
     gallery: [
       {
-        src: media("xarB3vJsV9EtuwQrQ8Pue19QBY.jpg"),
-        alt: "Process map of a manual workflow across spreadsheets and inboxes"
+        src: media("work/audit-agent-desktop.jpg"),
+        alt: "Website Audit Agent: enter a URL and get a scored audit across ten areas"
       },
       {
-        src: media("NzRvvlXwoys8d6lGvGI2jHo7A.jpg"),
-        alt: "Internal dashboard with a task queue, filters and status labels"
+        src: media("work/sable-footer.jpg"),
+        alt: "Sable Records footer with artist photography"
       },
       {
-        src: media("RqkSneiEeJCcORPGj3oP3UeArg.jpg"),
-        alt: "Wide diagram of an internal tool connected to CRM, billing and product data"
+        src: media("work/countersign-evidence.jpg"),
+        alt: "Countersign evidence view marking the tells in a suspicious payment email"
       }
     ],
     approach: [
@@ -487,8 +487,8 @@ export const playbooks: Project[] = [
       "Those demos shape the build more than the original specification does. Users point out the exception nobody mentioned, the field they always need next to another, the step that should be undoable. We adjust the plan each week and keep a visible list of what is in the first version and what is deferred. The final week covers permissions, audit logging, documentation and a rollout that runs the new tool alongside the old process until the team is confident. Handover includes the repository, deployment notes and a walkthrough with the engineers who will own it."
     ],
     feature: {
-      src: media("kNGNmYyIzQyDRtxE51hOVskPKk.jpg"),
-      alt: "Full-width admin interface showing a record detail view with activity history"
+      src: media("work/lentisca-pantry.jpg"),
+      alt: "Lentisca pantry page on a desktop monitor"
     },
     highlights: [
       "Discovery happens with the people doing the work. The tool is modeled on the real process, workarounds included.",
@@ -502,12 +502,12 @@ export const playbooks: Project[] = [
     },
     closing: [
       {
-        src: media("SuoBj8GpgxW68LlBtlW6Br9rfY.jpg"),
-        alt: "Role-based permissions table for an internal application"
+        src: media("work/countersign-inspector.jpg"),
+        alt: "Countersign Inspector: paste an email and get a verdict in fifteen seconds"
       },
       {
-        src: media("fEa8xNoZJMnBoMtsfjntaqlnfmE.jpg"),
-        alt: "Team reviewing a working build of an internal tool on a shared screen"
+        src: media("work/audit-agent-reports.jpg"),
+        alt: "Audit report pages laid out in a spread, with scores and ranked fixes"
       }
     ]
   },
@@ -517,7 +517,7 @@ export const playbooks: Project[] = [
     client: "SaaS scale-up, new product line",
     title: "Product Launch Messaging & Rollout",
     category: "Launch Strategy",
-    image: media("LYQLqywSoqlHG7KLRJM70MIk.png"),
+    image: media("work/lentisca-cover.jpg"),
     stats: [
       {
         value: "8",
@@ -597,16 +597,16 @@ export const playbooks: Project[] = [
     challenge: "A new product usually arrives with messaging written by the people who built it, in the terms they used while building it. Buyers compare it against alternatives the team has stopped noticing. This engagement begins with our competitive analysis framework: a detailed SWOT analysis of the market that covers how each competitor positions itself, what it promises, where customers say it falls short and which claims everyone in the category makes. The aim is to find a way of describing the product that is true, specific and not already taken.",
     gallery: [
       {
-        src: media("HMEWU6mT85p4KSfghbp5B65fi8.png"),
-        alt: "SWOT grid comparing competitors with highlighted open positions"
+        src: media("work/lentisca-mobile.jpg"),
+        alt: "Lentisca mobile homepage with product jars"
       },
       {
-        src: media("rczpeoqJJMbkAUQYvv8Go9CMAfM.png"),
-        alt: "Four landing page headline variants laid out for a messaging test"
+        src: media("work/sable-catalog.jpg"),
+        alt: "Sable Records catalog page with vinyl release artwork"
       },
       {
-        src: media("z7Iwfjz4S2K1bOVuow9h4RKqfnA.jpeg"),
-        alt: "Wide rollout timeline with three launch phases and channel plan"
+        src: media("work/verdant-hero.jpg"),
+        alt: "Verdant homepage hero, “Building ideas that transform”, on a desktop monitor"
       }
     ],
     approach: [
@@ -614,8 +614,8 @@ export const playbooks: Project[] = [
       "Rollout is planned in phases so the message can be corrected before it reaches the widest audience. Existing customers and a small group of prospects see the product first, and their questions show what the page failed to explain. We update the website and materials, then open to the waitlist and warm audience, then launch publicly. Design engineers build the launch pages and brand designers produce the assets, coordinated by a technical project manager with the client’s marketing team. After launch the work moves to a regular cadence: collect feedback, run experiments on the pages that matter and ship the changes that hold up."
     ],
     feature: {
-      src: media("iV0CchRKQV2tbb4HX2q545utRdI.jpeg"),
-      alt: "Full-width product launch page hero with headline, proof points and call to action"
+      src: media("work/lentisca-honey.jpg"),
+      alt: "Lentisca thyme honey product page on a laptop and phone"
     },
     highlights: [
       "Positioning starts from a SWOT analysis of the market, so the chosen angle is one competitors have left open.",
@@ -629,12 +629,12 @@ export const playbooks: Project[] = [
     },
     closing: [
       {
-        src: media("7h8XeVsv8muzSPkOHXo8PEhsEY.jpeg"),
-        alt: "Messaging document showing the chosen angle, proof points and sample copy"
+        src: media("work/lentisca-pantry.jpg"),
+        alt: "Lentisca pantry page on a desktop monitor"
       },
       {
-        src: media("GshLDlKqamaXlrbqx5lfjomw7F8.jpeg"),
-        alt: "Experiment log listing page tests and the feedback behind each one"
+        src: media("work/sable-footer.jpg"),
+        alt: "Sable Records footer with artist photography"
       }
     ]
   }

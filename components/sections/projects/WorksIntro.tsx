@@ -1,6 +1,6 @@
+import Link from "next/link";
 import { ScrollText } from "@/components/ui/ScrollText";
 import { projectsPage } from "@/data/projects";
-import { site } from "@/data/site";
 
 const sentence = "Websites, apps and products, each read here for the reasoning behind it.";
 const sentenceType = "text-[1.5625rem] leading-[1.335] font-normal";
@@ -31,14 +31,12 @@ export function WorksIntro() {
           <h1 className="text-[clamp(2.0625rem,1.436rem+2.571vw,3.75rem)] leading-[1.125] font-normal tracking-[-0.03em] text-ink [text-wrap:balance]">
             Work shaped by the problem
           </h1>
-          <a
-            href={site.calendly}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/contact"
             className="mt-[60px] hidden text-[1rem] leading-[1.2] font-medium tracking-[-0.02em] text-ink/70 transition-colors hover:text-ink lg:inline-block"
           >
             Schedule Meeting
-          </a>
+          </Link>
         </div>
       </div>
     </section>

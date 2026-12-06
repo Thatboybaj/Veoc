@@ -1,3 +1,5 @@
+import type { CaseMockup } from "../mockups";
+
 export type CaseKind = "website" | "mobile" | "product" | "playbook";
 export type CaseImage = { src: string; alt: string };
 
@@ -205,6 +207,8 @@ export type Project = {
   kind: CaseKind;
   /** Tile image for the works mosaic. Falls back to `image` when absent. */
   cover?: CaseCover;
+  /** Set from `data/mockups.ts` by `data/cases/index.ts`, never in a case file */
+  mockup?: CaseMockup;
   retrospective?: Retrospective;
   /** Veoc's role on the project, e.g. "UI/UX design" */
   role?: string;

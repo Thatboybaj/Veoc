@@ -1,7 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/data/projects";
 import { Reveal } from "../../ui/Reveal";
-import { noOrphan } from "@/lib/text";
 
 /** Concave white corner that lets the title panel cut into the image. */
 function Corner({ className = "" }: { className?: string }) {
@@ -35,7 +34,7 @@ export function ProjectHero({ project }: { project: Project }) {
             <Corner className="right-0 bottom-full -scale-x-100 lg:hidden" />
             <Corner className="bottom-0 left-full hidden lg:block" />
             <Reveal onLoad delay={0.3}>
-              <h1 className="max-w-[600px] text-h1 font-medium max-md:text-[clamp(1.75rem,9vw,2.8125rem)]">{noOrphan(project.title)}</h1>
+              <h1 className="max-w-[600px] text-h1 font-medium">{project.title}</h1>
             </Reveal>
             <Reveal onLoad delay={0.4}>
               <p className="max-w-[500px] text-body font-light">{project.summary}</p>

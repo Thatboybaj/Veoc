@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/data/projects";
+import { SHOT_QUALITY } from "@/lib/image";
+import { MockupVideo } from "./MockupVideo";
 
 /**
  * Work card. Desktop: white panel with a grey client-type label; on hover the project
@@ -23,17 +25,27 @@ export function ProjectCard({ project }: { project: Project }) {
 
       <div className="relative flex flex-col gap-px overflow-hidden rounded-2xl bg-ink/10 p-px lg:bg-ink/3">
         <div className="relative flex h-[302px] items-center justify-center overflow-hidden rounded-t-[19px] rounded-b-sm bg-paper">
-          <Image
-            src={project.image}
-            alt=""
-            fill
-            sizes="(min-width: 1200px) 440px, 100vw"
-            className={`object-cover transition-[opacity,transform] duration-500 ease-out-soft ${
-              project.coverShowsBrand
-                ? "object-top lg:group-hover:scale-105"
-                : "lg:scale-105 lg:opacity-0 lg:group-hover:scale-100 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100"
-            }`}
-          />
+          {project.mockup ? (
+            <MockupVideo
+              mockup={project.mockup}
+              alt=""
+              sizes="(min-width: 1200px) 30vw, 100vw"
+              className="transition-[scale] duration-500 ease-out-soft motion-reduce:!scale-100 lg:group-hover:scale-105"
+            />
+          ) : (
+            <Image
+              src={project.image}
+              alt=""
+              fill
+              sizes="(min-width: 1200px) 30vw, 100vw"
+              quality={SHOT_QUALITY}
+              className={`object-cover transition-[opacity,transform] duration-500 ease-out-soft ${
+                project.coverShowsBrand
+                  ? "object-top lg:group-hover:scale-105"
+                  : "lg:scale-105 lg:opacity-0 lg:group-hover:scale-100 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100"
+              }`}
+            />
+          )}
           <span className="absolute left-2.5 top-2.5 z-[2] rounded-full bg-paper px-4 py-2 case-label shadow-[0_0_0_1px_rgb(26_26_26/0.08)]">
             {project.category}
           </span>

@@ -1,7 +1,6 @@
 import type { MobileCase } from "@/data/projects";
 import { Reveal } from "../../../ui/Reveal";
 import { CaseLabel } from "./CaseLabel";
-import { noOrphan } from "@/lib/text";
 
 const Connector = () => <span aria-hidden className="mx-auto block h-5 w-px bg-ink/30" />;
 
@@ -12,7 +11,7 @@ export function MobileAppFlow({ data, index }: { data: MobileCase; index: number
     <section className="flex flex-col gap-10 px-gutter pb-[100px] lg:pb-[150px]">
       <CaseLabel index={index}>{f.label}</CaseLabel>
       <Reveal className="grid gap-5 lg:grid-cols-2 lg:gap-10">
-        <h2 className="max-w-[640px] text-h2 font-medium">{noOrphan(f.title)}</h2>
+        <h2 className="max-w-[640px] text-h2 font-medium">{f.title}</h2>
         <p className="max-w-[36em] self-end text-body font-light text-paper/75">{f.body}</p>
       </Reveal>
 

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowRightIcon } from "@phosphor-icons/react";
 import { clients } from "@/data/clients";
-import { hero, workReel } from "@/data/home";
+import { hero } from "@/data/home";
 import { spring } from "@/lib/motion";
 import { Button } from "../ui/Button";
 import { ClientLogo } from "../ui/ClientLogo";
@@ -13,8 +13,6 @@ import { ProgressiveBlur } from "../ui/ProgressiveBlur";
 import { Reveal } from "../ui/Reveal";
 import { SplitWords } from "../ui/SplitWords";
 import { Ticker } from "../ui/Ticker";
-import { WorkReel } from "../ui/WorkReel";
-import { WorkWall } from "../ui/WorkWall";
 
 export function Hero() {
   return (
@@ -29,9 +27,8 @@ export function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ type: "spring", bounce: 0.2, duration: 1, delay: 0.2 }}
         >
-          <WorkWall images={hero.wall} />
-          {/* Darker than the old render: the wall is busy, so the headline needs more contrast */}
-          <div className="absolute inset-0 bg-linear-to-r from-ink/90 via-ink/60 to-ink/25 max-lg:bg-ink/65" />
+          <Image src={hero.background} alt="" fill priority sizes="100vw" className="object-cover" />
+          <div className="absolute inset-0 bg-linear-to-r from-ink/80 via-ink/30 to-ink/0 max-lg:bg-ink/45" />
           <div className="absolute inset-x-0 bottom-0 h-[46%] bg-linear-to-b from-ink/0 to-ink/60">
             <ProgressiveBlur to="bottom" className="absolute inset-0" />
           </div>
@@ -40,11 +37,9 @@ export function Hero() {
         <div className="relative z-[4] flex flex-col gap-10 px-5 lg:flex-row lg:items-start lg:justify-between lg:px-10">
           <div className="flex flex-col items-start gap-[26px]">
             <div className="flex flex-col gap-3.5">
-              {/* Exactly two lines: one sentence per line. On phones the size
-                  scales with the viewport so the longer line always fits. */}
-              <h1 className="text-h1 font-medium text-paper max-md:text-[clamp(1.4375rem,9.2vw-0.37rem,2.8125rem)]">
-                <SplitWords onLoad delay={0.4} text={hero.titleMuted} className="block text-paper/60" />{" "}
-                <SplitWords onLoad delay={0.6} text={hero.title} className="block" />
+              <h1 className="max-w-[680px] text-h1 font-medium text-wrap text-paper">
+                <SplitWords onLoad delay={0.4} text={hero.titleMuted} className="text-paper/60" />{" "}
+                <SplitWords onLoad delay={0.6} text={hero.title} />
               </h1>
               <Reveal onLoad delay={0.7}>
                 <p className="max-w-[390px] text-body font-light text-paper/85">{hero.body}</p>
@@ -76,11 +71,15 @@ export function Hero() {
                 className="object-cover"
               />
               <div className="relative overflow-hidden rounded-[18px] bg-paper">
-                <WorkReel
-                  frames={workReel}
-                  sizes="(min-width: 1200px) 320px, 100vw"
-                  priority
-                  className="h-[220px] w-full transition-transform duration-700 ease-out-soft group-hover:scale-105"
+                <video
+                  src={hero.product.video}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={hero.product.videoLabel}
+                  className="h-[220px] w-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105"
                 />
               </div>
               <div className="relative flex items-center justify-between p-3.5">

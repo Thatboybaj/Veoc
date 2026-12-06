@@ -2,7 +2,6 @@ import { ArrowRightIcon, CheckIcon, WarningIcon } from "@phosphor-icons/react/di
 import type { MobileCase } from "@/data/projects";
 import { Reveal } from "../../../ui/Reveal";
 import { CaseLabel } from "./CaseLabel";
-import { noOrphan } from "@/lib/text";
 
 /** Personas for each side of the product and the design decisions they led to. */
 export function MobileResearch({ data, index }: { data: MobileCase; index: number }) {
@@ -11,7 +10,7 @@ export function MobileResearch({ data, index }: { data: MobileCase; index: numbe
     <section className="flex flex-col gap-10 px-gutter pb-[100px] lg:pb-[150px]">
       <CaseLabel index={index}>{r.label}</CaseLabel>
       <Reveal className="grid gap-5 lg:grid-cols-2 lg:gap-10">
-        <h2 className="max-w-[640px] text-h2 font-medium">{noOrphan(r.title)}</h2>
+        <h2 className="max-w-[640px] text-h2 font-medium">{r.title}</h2>
         <div className="flex max-w-[36em] flex-col gap-3 self-end">
           <p className="text-body font-light text-paper/75">{r.body}</p>
           {r.note && <p className="font-mono text-label uppercase text-paper/70">{r.note}</p>}

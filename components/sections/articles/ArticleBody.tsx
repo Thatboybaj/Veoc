@@ -1,6 +1,5 @@
 import type { Article, ArticleBlock, Inline } from "@/data/articles";
 import { Reveal } from "../../ui/Reveal";
-import { noOrphan } from "@/lib/text";
 
 function Rich({ content }: { content: Inline[] }) {
   return (
@@ -27,7 +26,7 @@ function Block({ block, prev }: { block: ArticleBlock; prev?: ArticleBlock }) {
   const afterHeading = prev?.type === "h2" || prev?.type === "h3";
   switch (block.type) {
     case "h2":
-      return <h2 className="mt-10 text-[1.625rem] leading-[1.4] font-medium tracking-[-0.01em] lg:text-h3">{noOrphan(block.text)}</h2>;
+      return <h2 className="mt-10 text-[1.625rem] leading-[1.4] font-medium tracking-[-0.01em] lg:text-h3">{block.text}</h2>;
     case "h3":
       return <h3 className="mt-10 text-h4 font-medium">{block.text}</h3>;
     case "p":

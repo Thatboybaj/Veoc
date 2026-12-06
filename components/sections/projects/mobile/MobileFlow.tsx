@@ -2,7 +2,6 @@ import type { MobileFlow as Flow } from "@/data/projects";
 import { PhoneFrame } from "../../../ui/PhoneFrame";
 import { Reveal } from "../../../ui/Reveal";
 import { CaseLabel } from "./CaseLabel";
-import { noOrphan } from "@/lib/text";
 
 const stagger = ["lg:mt-0", "lg:mt-20", "lg:mt-40"];
 
@@ -18,7 +17,7 @@ export function MobileFlow({ flow, index }: { flow: Flow; index: number }) {
       <div className="flex flex-col gap-8 px-gutter">
         <CaseLabel index={index}>{flow.label}</CaseLabel>
         <Reveal className="grid gap-5 lg:grid-cols-2 lg:gap-10">
-          <h2 className="text-h2 font-medium">{noOrphan(flow.title)}</h2>
+          <h2 className="text-h2 font-medium">{flow.title}</h2>
           <p className={`max-w-[36em] text-body font-light ${tinted ? "" : "text-paper/75"}`}>{flow.body}</p>
         </Reveal>
         {flow.steps && (

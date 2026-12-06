@@ -20,7 +20,7 @@ export function Legacy() {
             <SectionLabel mark="end">{legacy.label}</SectionLabel>
           </Reveal>
           <div className="flex max-w-[600px] flex-col gap-[30px] lg:gap-10">
-            <ScrollText as="h2" text={legacy.statement} litUntil={legacy.litUntil} className="text-lead font-medium" />
+            <ScrollText as="h2" text={legacy.statement} litUntil={legacy.litUntil} className="text-lead font-medium text-wrap" />
             <Reveal className="flex flex-col gap-[22px]">
               <p className="text-body font-light">{legacy.body}</p>
               <ul className="flex gap-2.5">

@@ -2,7 +2,6 @@ import { ClockIcon, FilesIcon, ListChecksIcon, UsersThreeIcon } from "@phosphor-
 import { projectsPage, type Project, type ProjectMetricIcon } from "@/data/projects";
 import { Counter } from "../../ui/Counter";
 import { Reveal } from "../../ui/Reveal";
-import { noOrphan } from "@/lib/text";
 
 const icons: Record<ProjectMetricIcon, typeof ClockIcon> = {
   scope: ListChecksIcon,
@@ -38,7 +37,7 @@ export function ProjectMetrics({ project }: { project: Project }) {
                 </span>
               </div>
               <div className="flex max-w-[470px] flex-col gap-2.5">
-                <h3 className="text-h4 font-medium">{noOrphan(metric.label)}</h3>
+                <h3 className="text-h4 font-medium">{metric.label}</h3>
                 <p className="text-small font-light">{metric.body}</p>
               </div>
             </Reveal>

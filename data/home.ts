@@ -3,62 +3,24 @@ import { media } from "./site";
 /*
  * Content note: Veoc Tech copy. Anything marked PLACEHOLDER is a figure, price,
  * name or contact detail that was not supplied and must be confirmed.
- * Work imagery comes from brightajiboye.com/work (public/media/work); the
- * rest is still listed in IMAGERY.md.
+ * Image files are still the template's; see IMAGERY.md for replacements.
  */
 export const hero = {
   titleMuted: "Websites that convert.",
   title: "Products that retain.",
   body: "Design engineering for SaaS and software teams: audits, conversion, SEO and AEO, shipped by one team.",
-  cta: { label: "Explore Our Services", href: "/services" },
-  /** Background wall of shipped work (public/media/work), spread over four columns */
-  wall: [
-    media("work/countersign-cover.jpg"),
-    media("work/verdant-services.jpg"),
-    media("work/lentisca-cover.jpg"),
-    media("work/audit-agent-reports.jpg"),
-    media("work/ask-bright-chat.jpg"),
-    media("work/sable-cover.jpg"),
-    media("work/audit-agent-cover.jpg"),
-    media("work/lentisca-honey.jpg"),
-    media("work/verdant-cover.jpg"),
-    media("work/countersign-inspector.jpg"),
-    media("work/sable-catalog.jpg"),
-    media("work/ask-bright-cover.jpg"),
-    media("work/lentisca-pantry.jpg"),
-    media("work/audit-agent-desktop.jpg"),
-    media("work/verdant-hero.jpg"),
-    media("work/sable-release.jpg"),
-  ],
+  cta: { label: "Book an Audit", href: "/contact" },
+  background: media("veoc-hero-dark-b.jpg"),
   product: {
-    title: "Selected Work",
-    meta: "// Six recent builds",
-    href: "/project",
+    title: "Website Audit",
+    meta: "// Conversion + traffic",
+    href: "/audit",
+    video: media("2WO0ZC7yTbYNkxdTbPKkcOs30s.mp4"),
+    videoLabel: "Website audit preview",
     backdrop: media("veoc-hero-card.jpg"),
   },
   trust: "For live software companies that want more from the website and product they already have.",
 };
-
-/**
- * The work reel: stills from shipped projects (brightajiboye.com/work),
- * cut together in the hero card and the showreel dialog.
- */
-export const workReel = [
-  { src: media("work/countersign-cover.jpg"), project: "Countersign", alt: "Countersign payment-verification website on a desktop and phone" },
-  { src: media("work/audit-agent-cover.jpg"), project: "Website Audit Agent", alt: "Website Audit Agent landing page on a desktop monitor" },
-  { src: media("work/lentisca-cover.jpg"), project: "Lentisca", alt: "Lentisca pantry brand website on a laptop and phone" },
-  { src: media("work/verdant-cover.jpg"), project: "Verdant", alt: "Verdant venture studio homepage on a desktop monitor" },
-  { src: media("work/ask-bright-cover.jpg"), project: "Ask Bright", alt: "Ask Bright AI assistant chat on two phones" },
-  { src: media("work/sable-cover.jpg"), project: "Sable Records", alt: "Sable Records record label homepage" },
-  { src: media("work/countersign-inspector.jpg"), project: "Countersign", alt: "Countersign Inspector screen giving a verdict on a payment email" },
-  { src: media("work/audit-agent-reports.jpg"), project: "Website Audit Agent", alt: "Website Audit Agent report pages laid out in a spread" },
-  { src: media("work/lentisca-honey.jpg"), project: "Lentisca", alt: "Lentisca thyme honey product page on a laptop and phone" },
-  { src: media("work/verdant-services.jpg"), project: "Verdant", alt: "Verdant services section on a laptop and phone" },
-  { src: media("work/sable-catalog.jpg"), project: "Sable Records", alt: "Sable Records catalog page with vinyl release artwork" },
-  { src: media("work/ask-bright-chat.jpg"), project: "Ask Bright", alt: "Ask Bright suggested questions and an answer on two phones" },
-  { src: media("work/lentisca-pantry.jpg"), project: "Lentisca", alt: "Lentisca pantry page on a desktop monitor" },
-  { src: media("work/sable-release.jpg"), project: "Sable Records", alt: "Sable Records new release page" },
-];
 
 export const intro = {
   /** Lit on scroll, letter by letter. `litUntil` characters start lit. */
@@ -123,11 +85,8 @@ export const capabilities = {
 
 export const vision = {
   label: "Our Vision",
-  founder: {
-    name: "Olayinka Adeyefa",
-    role: "Founding team · CEO & Design Engineering Lead",
-    photo: media("team/olayinka-founder.webp"),
-  },
+  /** Caption under the cycling team portraits (people come from `teamMembers` in data/about.ts). */
+  teamLabel: "Veoc Tech Team",
   statement:
     "We believe your website should be your best-performing salesperson, and your product interface the reason customers stay.",
   litUntil: 0,
@@ -192,10 +151,12 @@ export const experiences = {
 };
 
 export const showreel = {
-  body: "A short reel of sites and products we have designed and shipped, from AI tools and fintech to brand launches.",
-  duration: "6 projects, 40s",
+  body: "A short walkthrough of how an audit turns into a prioritized roadmap, and how that roadmap turns into shipped pages.",
+  duration: "2mins watch",
   title: "Conversion by Design.",
-  poster: media("work/countersign-cover.jpg"),
+  poster: media("veoc-showreel.jpg"),
+  /** PLACEHOLDER: template clip. Replace with a Veoc Tech walkthrough video. */
+  video: media("2WO0ZC7yTbYNkxdTbPKkcOs30s.mp4"),
 };
 
 export const process = {
@@ -237,28 +198,34 @@ export const collective = {
 };
 
 /*
- * Team cards. The three role cards describe the role and use renders;
+ * Team cards (also the About page team section). `kind` marks the founder
+ * and the three role cards, which describe the role and use renders;
  * PLACEHOLDER: add names and portraits when you want people there.
  */
 export const team = [
   {
     name: "Olayinka Adeyefa",
-    role: "CEO & Design Engineering Lead",
+    role: "Creative Director",
+    kind: "founder" as const,
     photo: media("team/olayinka-adeyefa.webp"),
     alt: "Portrait of Olayinka Adeyefa",
+    /** Longer bio for the About page team section. */
+    bio: "Olayinka is the Creative Director of Veoc Tech. The studio runs on one idea: the people who design the page also build it, so speed, accessibility and conversion are decided in the same place, at the same time.",
     quote:
       "We bring design engineers, AI engineers and technical project managers together as one team, so software companies get more out of the websites and products they already have.",
   },
   {
     name: "AI Engineer",
+    kind: "role" as const,
     role: "Automation, agents and AEO",
-    photo: media("team/ai-engineer.jpg"),
-    alt: "Portrait of Veoc Tech's AI engineer",
+    photo: media("veoc-team-gtm.jpg"),
+    alt: "",
     quote:
       "We build the AI features, internal tools and automations behind the interface, and make sure answer engines can find, understand and cite your product when buyers ask about your category.",
   },
   {
     name: "Technical Project Manager",
+    kind: "role" as const,
     role: "Scope, cadence, delivery",
     photo: media("veoc-team-tpm.jpg"),
     alt: "",
@@ -267,6 +234,7 @@ export const team = [
   },
   {
     name: "Design Engineer",
+    kind: "role" as const,
     role: "Design and build, together",
     photo: media("veoc-team-de.jpg"),
     alt: "",

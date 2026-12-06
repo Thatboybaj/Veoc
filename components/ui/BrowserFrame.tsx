@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SHOT_QUALITY } from "@/lib/image";
 
 type BrowserFrameProps = {
   src: string;
@@ -20,7 +21,7 @@ export function BrowserFrame({ src, alt, url, sizes, priority, className = "" }:
         <span className="ml-3 truncate rounded-full bg-surface px-3 py-0.5 text-[0.625rem] text-ink/60">{url}</span>
       </div>
       <div className="relative aspect-[16/10]">
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
+        <Image src={src} alt={alt} fill sizes={sizes} quality={SHOT_QUALITY} priority={priority} className="object-cover object-top" />
       </div>
     </div>
   );

@@ -1,13 +1,13 @@
 import type { CSSProperties } from "react";
 import type { ProductCase, Project } from "@/data/projects";
 import { Reveal } from "../../../ui/Reveal";
+import { CaseMockup } from "../CaseMockup";
 import { CaseProcess } from "../CaseProcess";
 import { CaseRetrospective } from "../CaseRetrospective";
 import { ProductResponsive, ProductStates, ProductSystem } from "./ProductDetails";
 import { ProductFlow } from "./ProductFlow";
 import { ProductHero } from "./ProductHero";
 import { ProductOverview } from "./ProductOverview";
-import { noOrphan } from "@/lib/text";
 
 /**
  * Case study template for desktop web apps. Add a `product` object to a project
@@ -35,6 +35,7 @@ export function ProductCaseStudy({ project, data }: { project: Project; data: Pr
   return (
     <div style={theme} className="bg-paper text-ink">
       <ProductHero project={project} data={data} />
+      <CaseMockup project={project} />
       <ProductOverview project={project} data={data} modulesIndex={modulesIndex} />
       {processIndex > 0 && (
         <CaseProcess data={data.process} eyebrow={`/ ${String(processIndex).padStart(2, "0")} / ${data.process.label}`} tone="light" />
@@ -52,7 +53,7 @@ export function ProductCaseStudy({ project, data }: { project: Project; data: Pr
       <CaseRetrospective data={project.retrospective} tone="dark" />
       <section className="px-gutter py-[100px] lg:py-[160px]">
         <Reveal className="mx-auto flex max-w-[860px] flex-col items-center gap-6 text-center">
-          <h2 className="text-h1 font-medium">{noOrphan(data.closing.title)}</h2>
+          <h2 className="text-h1 font-medium">{data.closing.title}</h2>
           {data.closing.body && <p className="max-w-[40em] text-body font-light text-ink/75">{data.closing.body}</p>}
         </Reveal>
       </section>

@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Project, MobileCase } from "@/data/projects";
 import { readableOn } from "@/lib/contrast";
 import { Reveal } from "../../../ui/Reveal";
+import { CaseMockup } from "../CaseMockup";
 import { CaseProcess } from "../CaseProcess";
 import { CaseRetrospective } from "../CaseRetrospective";
 import { MobileAppFlow } from "./MobileAppFlow";
@@ -12,7 +13,6 @@ import { MobilePillars } from "./MobilePillars";
 import { MobileResearch } from "./MobileResearch";
 import { MobileScope } from "./MobileScope";
 import { MobileSystem } from "./MobileSystem";
-import { noOrphan } from "@/lib/text";
 
 /** Case study template for mobile app projects. Client colors come in as CSS variables. */
 export function MobileCaseStudy({ project, data }: { project: Project; data: MobileCase }) {
@@ -22,6 +22,7 @@ export function MobileCaseStudy({ project, data }: { project: Project; data: Mob
   return (
     <div style={theme}>
       <MobileHero project={project} data={data} />
+      <CaseMockup project={project} />
       <div className="bg-ink text-paper">
         <MobileScope data={data} />
         <CaseProcess data={data.process} eyebrow={`/ 01 / ${data.process.label}`} tone="dark" />
@@ -38,7 +39,7 @@ export function MobileCaseStudy({ project, data }: { project: Project; data: Mob
         <CaseRetrospective data={project.retrospective} tone="dark" />
         <section className="px-gutter py-[100px] lg:py-[160px]">
           <Reveal className="mx-auto flex max-w-[860px] flex-col items-center gap-6 text-center">
-            <h2 className="text-h1 font-medium">{noOrphan(data.closing.title)}</h2>
+            <h2 className="text-h1 font-medium">{data.closing.title}</h2>
             <p className="max-w-[40em] text-body font-light text-paper/75">{data.closing.body}</p>
           </Reveal>
         </section>

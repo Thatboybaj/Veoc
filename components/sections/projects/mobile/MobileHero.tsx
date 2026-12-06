@@ -1,8 +1,8 @@
 import Image from "next/image";
+import { SHOT_QUALITY } from "@/lib/image";
 import type { MobileCase, Project } from "@/data/projects";
 import { PhoneFrame } from "../../../ui/PhoneFrame";
 import { Reveal } from "../../../ui/Reveal";
-import { noOrphan } from "@/lib/text";
 
 const tilt = [
   "-rotate-[10deg] translate-y-[12%] translate-x-[14%]",
@@ -16,7 +16,7 @@ export function MobileHero({ project, data }: { project: Project; data: MobileCa
       <div className="relative flex min-h-[820px] flex-col justify-between gap-10 overflow-hidden rounded-2xl bg-(--case) text-(--case-on) lg:min-h-[780px] lg:flex-row lg:items-stretch">
         <div className="relative z-[3] flex flex-col justify-between gap-12 p-5 pt-8 lg:w-[46%] lg:p-10">
           <Reveal onLoad>
-            <Image src={data.logo} alt={`${project.client} logo`} width={120} height={80} className="h-14 w-auto" />
+            <Image src={data.logo} alt={`${project.client} logo`} width={320} height={213} quality={SHOT_QUALITY} className="h-14 w-auto" />
           </Reveal>
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-3.5">
@@ -24,7 +24,7 @@ export function MobileHero({ project, data }: { project: Project; data: MobileCa
                 <p className="case-label">{project.category}</p>
               </Reveal>
               <Reveal onLoad delay={0.3}>
-                <h1 className="max-w-[560px] text-h1 font-medium max-md:text-[clamp(1.75rem,9vw,2.8125rem)]">{noOrphan(project.title)}</h1>
+                <h1 className="max-w-[560px] text-h1 font-medium">{project.title}</h1>
               </Reveal>
               <Reveal onLoad delay={0.4}>
                 <p className="max-w-[460px] text-body">{project.summary}</p>

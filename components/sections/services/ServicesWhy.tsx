@@ -4,7 +4,6 @@ import type { PointerEvent } from "react";
 import { servicesWhy } from "@/data/services";
 import { Reveal } from "../../ui/Reveal";
 import { ServicesHeading } from "./ServicesHeading";
-import { noOrphan } from "@/lib/text";
 
 const spotlight = (event: PointerEvent<HTMLDivElement>) => {
   const box = event.currentTarget.getBoundingClientRect();
@@ -30,7 +29,7 @@ export function ServicesWhy() {
               />
               <span className="tabular relative text-small font-bold text-paper/70">{String(i + 1).padStart(2, "0")}</span>
               <div className="relative flex flex-col gap-2.5">
-                <h3 className="text-h4 font-medium">{noOrphan(item.title)}</h3>
+                <h3 className="text-h4 font-medium">{item.title}</h3>
                 <p className="text-small font-light text-paper/80">{item.body}</p>
               </div>
             </div>

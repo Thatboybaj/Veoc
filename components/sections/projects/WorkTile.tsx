@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { placeholderImage } from "@/data/cases/stub";
 import type { Project } from "@/data/projects";
+import { SHOT_QUALITY } from "@/lib/image";
+import { MockupVideo } from "../../ui/MockupVideo";
 
 export type WorkTileProps = {
   project: Project;
@@ -63,14 +65,19 @@ export function WorkTile({
           <div
             className={`absolute inset-0 transition-[scale] motion-reduce:!scale-100 lg:group-hover:scale-105 lg:group-focus-visible:scale-105 ${hoverTiming}`}
           >
-            <Image
-              src={src}
-              alt={cover?.alt ?? `${project.client} project cover`}
-              fill
-              priority={priority}
-              sizes={sizes}
-              className="object-cover object-top"
-            />
+            {project.mockup ? (
+              <MockupVideo mockup={project.mockup} priority={priority} sizes={sizes} />
+            ) : (
+              <Image
+                src={src}
+                alt={cover?.alt ?? `${project.client} project cover`}
+                fill
+                priority={priority}
+                sizes={sizes}
+                quality={SHOT_QUALITY}
+                className="object-cover object-top"
+              />
+            )}
           </div>
         )}
         <TileArrow className="absolute top-[5px] right-[5px] size-10 bg-paper text-ink lg:hidden" />

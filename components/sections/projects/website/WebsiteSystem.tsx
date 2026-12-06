@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { WebsiteCase } from "@/data/projects";
 import { readableOn } from "@/lib/contrast";
 import { Reveal } from "../../../ui/Reveal";
-import { noOrphan } from "@/lib/text";
+import { SHOT_QUALITY } from "@/lib/image";
 
 /** Colors, typography and the closing “what we delivered” grid. */
 export function WebsiteSystem({ data }: { data: WebsiteCase }) {
@@ -12,15 +12,15 @@ export function WebsiteSystem({ data }: { data: WebsiteCase }) {
       <section className="flex flex-col gap-8 px-gutter pb-[100px] lg:pb-[150px]">
         <Reveal className="flex flex-col gap-3">
           <p className="font-mono text-label font-light uppercase opacity-60">{s.label}</p>
-          <h2 className="text-h2 font-medium">{noOrphan(s.title)}</h2>
+          <h2 className="text-h2 font-medium">{s.title}</h2>
         </Reveal>
         <div className="grid gap-2.5 lg:grid-cols-2">
           <Reveal className="flex flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-(--case-tint) p-6 lg:p-8">
             <div className="flex flex-col gap-2">
-              <h3 className="text-h4 font-medium">{noOrphan(s.typeFamily)}</h3>
+              <h3 className="text-h4 font-medium">{s.typeFamily}</h3>
               <p className="max-w-[34em] text-small">{s.typeNote}</p>
             </div>
-            <Image src={s.typeSpecimen.src} alt={s.typeSpecimen.alt} width={1696} height={564} sizes="(min-width: 1200px) 620px, 100vw" className="h-auto w-full rounded-lg" />
+            <Image src={s.typeSpecimen.src} alt={s.typeSpecimen.alt} width={1696} height={564} sizes="(min-width: 1200px) 45vw, 100vw" quality={SHOT_QUALITY} className="h-auto w-full rounded-lg" />
           </Reveal>
           <Reveal delay={0.1}>
             <ul className="grid h-full min-h-[420px] grid-cols-2 gap-2.5">
@@ -45,7 +45,7 @@ export function WebsiteSystem({ data }: { data: WebsiteCase }) {
       <section className="flex flex-col gap-8 px-gutter pb-[80px]">
         <Reveal className="flex flex-col gap-3">
           <p className="font-mono text-label font-light uppercase opacity-60">{data.delivered.label}</p>
-          <h2 className="text-h2 font-medium">{noOrphan(data.delivered.title)}</h2>
+          <h2 className="text-h2 font-medium">{data.delivered.title}</h2>
         </Reveal>
         <ul className="grid gap-2.5 md:grid-cols-2 lg:grid-cols-4">
           {data.delivered.items.map((item, i) => (

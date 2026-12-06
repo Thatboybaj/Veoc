@@ -35,17 +35,12 @@ export function ScrollText({ text, litUntil = 0, className = "", as: Tag = "p" }
     );
   }, [litUntil, scrollYProgress, total]);
 
-  // The last two words share one unbreakable group, so the final line never
-  // holds a single orphaned word.
-  const words = text.split(" ");
-  if (words.length > 2) words.push(`${words.splice(-2).join(" ")}`);
-
   let index = 0;
   return (
-    <Tag ref={ref} className={`text-pretty ${className}`} style={{ "--lit": total } as React.CSSProperties}>
+    <Tag ref={ref} className={className} style={{ "--lit": total } as React.CSSProperties}>
       <span className="sr-only">{text}</span>
       <span aria-hidden className="motion-reduce:[&_span]:!opacity-100">
-        {words.map((word, w) => {
+        {text.split(" ").map((word, w) => {
           const start = index;
           index += word.length + 1;
           return (

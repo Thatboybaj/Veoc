@@ -4,16 +4,13 @@ export type Img = { src: string; width: number; height: number; alt: string };
 /** Helper for files in /public/media (template assets, to be replaced; see IMAGERY.md). */
 export const media = (file: string) => `/media/${file}`;
 
-/** 30-minute call booking page. Every "book a call / schedule a meeting" link uses this. */
-const calendly = "https://calendly.com/xd-olayinka/30min";
-
 export const site = {
   name: "Veoc Tech",
   /* PLACEHOLDER: set NEXT_PUBLIC_SITE_URL to the live domain when deploying. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://veoctech.com").replace(/\/$/, ""),
   headline: "Design Engineering Studio for SaaS Teams",
   shareImage: media("veoc-hero-dark-a.jpg"),
-  founder: { name: "Olayinka Adeyefa", role: "CEO & Design Engineering Lead" },
+  founder: { name: "Olayinka Adeyefa", role: "Creative Director" },
   description:
     "Design engineering studio for SaaS and software teams. Website audits, conversion optimization, SEO and AEO, and retention-focused UI/UX.",
   nav: [
@@ -23,9 +20,7 @@ export const site = {
     { label: "Pricing", href: "/#pricing" },
     { label: "Studio", href: "/about" },
   ] satisfies NavLink[],
-  calendly,
-  /** Nav button (desktop and mobile menu): books a 30-minute call directly */
-  cta: { label: "Book a Call", href: calendly },
+  cta: { label: "Book an Audit", href: "/contact" },
   news: {
     tag: "//VEOC",
     text: "Now booking website audits and design engineering retainers for SaaS and software teams. Start with an audit, then keep us on to ship the roadmap: conversion, search and retention work on a regular release cadence.",
@@ -71,7 +66,7 @@ export const site = {
       },
     ] satisfies { title: string; links: NavLink[] }[],
     background: {
-      src: media("nature/footer-misty-forest.jpg"),
+      src: media("veoc-footer-b.jpg"),
       width: 2688,
       height: 1152,
       alt: "",

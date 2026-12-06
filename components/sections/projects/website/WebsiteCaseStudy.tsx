@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Project, WebsiteCase } from "@/data/projects";
 import { readableOn } from "@/lib/contrast";
+import { CaseMockup } from "../CaseMockup";
 import { CaseProcess } from "../CaseProcess";
 import { CaseRetrospective } from "../CaseRetrospective";
 import { WebsiteHero } from "./WebsiteHero";
@@ -22,6 +23,7 @@ export function WebsiteCaseStudy({ project, data }: { project: Project; data: We
   return (
     <div style={theme} className="bg-paper text-ink">
       <WebsiteHero project={project} data={data} />
+      <CaseMockup project={project} />
       <WebsiteStory project={project} data={data} />
       <CaseProcess data={data.process} eyebrow={data.process.label} tone="light" />
       <WebsiteShowcase data={data} />

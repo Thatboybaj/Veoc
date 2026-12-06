@@ -1,7 +1,6 @@
 import type { MobileCase } from "@/data/projects";
 import { Reveal } from "../../../ui/Reveal";
 import { CaseLabel } from "./CaseLabel";
-import { noOrphan } from "@/lib/text";
 
 const stagger = ["", "lg:mt-16", "lg:mt-6", "lg:mt-24"];
 
@@ -11,7 +10,7 @@ export function MobilePillars({ data, index }: { data: MobileCase; index: number
     <section className="flex flex-col gap-10 px-gutter pb-[100px] lg:pb-[150px]">
       <CaseLabel index={index}>{data.pillars.label}</CaseLabel>
       <Reveal>
-        <h2 className="max-w-[720px] text-h2 font-medium">{noOrphan(data.pillars.title)}</h2>
+        <h2 className="max-w-[720px] text-h2 font-medium">{data.pillars.title}</h2>
       </Reveal>
       <ul className="grid gap-2.5 md:grid-cols-2 lg:grid-cols-4">
         {data.pillars.items.map((item, i) => {
@@ -29,7 +28,7 @@ export function MobilePillars({ data, index }: { data: MobileCase; index: number
                 {i + 1}
               </span>
               <div className="flex flex-col gap-2.5">
-                <h3 className="text-h4 font-medium">{noOrphan(item.title)}</h3>
+                <h3 className="text-h4 font-medium">{item.title}</h3>
                 <p className="text-small">{item.body}</p>
               </div>
             </Reveal>

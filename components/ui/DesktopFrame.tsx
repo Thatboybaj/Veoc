@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SHOT_QUALITY } from "@/lib/image";
 
 export type DesktopFrameProps = {
   src: string;
@@ -20,7 +21,7 @@ export function DesktopFrame({ src, alt, sizes, priority, className = "" }: Desk
         <i className="size-1 rounded-full bg-ink/20 lg:size-2" />
       </div>
       <div className="relative aspect-[16/10] bg-surface">
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
+        <Image src={src} alt={alt} fill sizes={sizes} quality={SHOT_QUALITY} priority={priority} className="object-cover object-top" />
       </div>
     </div>
   );

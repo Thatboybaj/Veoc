@@ -16,6 +16,7 @@ export function Story() {
             src={story.image.src}
             alt={story.image.alt}
             priority
+            original
             sizes="(min-width: 1200px) calc(100vw - 48px), calc(100vw - 44px)"
             className="aspect-[2.2588] min-h-[240px] w-full rounded-[13px]"
           />
@@ -29,7 +30,7 @@ export function Story() {
                 <SectionLabel>{story.label}</SectionLabel>
               </Reveal>
               <Reveal delay={0.1} className="flex flex-col items-start gap-10">
-                <h2 className="max-w-[600px] text-h2 font-medium">{story.title}</h2>
+                <h2 className="max-w-[600px] text-h2 font-medium text-wrap">{story.title}</h2>
                 <Button href={story.cta.href}>{story.cta.label}</Button>
               </Reveal>
             </div>

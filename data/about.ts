@@ -14,10 +14,10 @@ export const aboutHero = {
 
 export const story = {
   image: {
-    src: media("GDx7YyEJpkHaDiL2EcHleWQBeA.png"),
-    width: 3680,
-    height: 1312,
-    alt: "The Veoc Tech team working together in the studio",
+    src: media("team/team-group-original.webp"),
+    width: 4032,
+    height: 1785,
+    alt: "The Veoc Tech team in the studio: five standing behind three seated in office chairs",
   } satisfies Img,
   label: "Our Story",
   title: "Why Veoc Tech works the way it does",
@@ -89,4 +89,47 @@ export const services = {
         "M25 75C25 88.807 13.807 100 0 100V75C0 61.193 11.193 50 25 50ZM50 50C63.807 50 75 61.193 75 75V100C61.193 100 50 88.807 50 75C50 88.807 38.807 100 25 100V75C25 61.193 36.193 50 50 50ZM75 50C88.807 50 100 61.193 100 75V100C86.193 100 75 88.807 75 75ZM0 0C13.807 0 25 11.193 25 25V50C11.193 50 0 38.807 0 25ZM75 25C75 38.807 63.807 50 50 50C36.193 50 25 38.807 25 25V0C38.807 0 50 11.193 50 25C50 11.193 61.193 0 75 0ZM100 25C100 38.807 88.807 50 75 50V25C75 11.193 86.193 0 100 0Z",
     },
   ],
+};
+
+export type TeamMemberSlot = { role: string; photo: string; alt: string };
+
+/*
+ * People on the About page team grid, shown by role only (no names), in display
+ * order: seniors and the Creative Director on the top row, then everyone else,
+ * with juniors at the far right. Portraits are cropped so every head is the same
+ * size and height. Add or remove entries to change the number of slots.
+ */
+const member = (n: number, role: string): TeamMemberSlot => ({
+  role,
+  photo: media(`team/team-${String(n).padStart(2, "0")}.webp`),
+  alt: `Portrait of the Veoc Tech ${role}`,
+});
+
+export const teamMembers: TeamMemberSlot[] = [
+  member(1, "Senior Product Engineer"),
+  member(2, "Senior Digital Designer"),
+  member(6, "Senior Digital Designer"),
+  member(7, "Creative Director"),
+  member(5, "Technical Project Manager"),
+  member(8, "AI Engineer"),
+  member(3, "Junior GTM Engineer"),
+  member(4, "Junior Marketing Engineer"),
+];
+
+/*
+ * Team section copy. The founder card comes from `team` in data/home.ts;
+ * the people grid from `teamMembers` above.
+ */
+export const aboutTeam = {
+  label: "The Team",
+  title: "One team, from the first audit to the shipped update.",
+  body: "AI engineering, technical project management, design engineering and brand design, working as one team with no handoff between strategy, design and build.",
+  founderTag: "Founder",
+  rolesLabel: "The people",
+  cta: {
+    title: "Work with the team",
+    body: "Want this team on your website or product? Start with a message.",
+    label: "Contact Us",
+    href: "/contact",
+  },
 };

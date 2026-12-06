@@ -244,6 +244,8 @@ export const team = [
     role: "Creative Director",
     kind: "founder" as const,
     photo: media("team/olayinka-adeyefa.webp"),
+    /** New team portrait for the home page "Collective" cards (About keeps `photo`). */
+    cardPhoto: media("team/team-07.webp"),
     alt: "Portrait of Olayinka Adeyefa",
     /** Longer bio for the About page team section. */
     bio: "Olayinka is the Creative Director of Veoc Tech. The studio runs on one idea: the people who design the page also build it, so speed, accessibility and conversion are decided in the same place, at the same time.",
@@ -254,8 +256,8 @@ export const team = [
     name: "AI Engineer",
     kind: "role" as const,
     role: "Automation, agents and AEO",
-    photo: media("team/ai-engineer.jpg"),
-    alt: "Portrait of Veoc Tech's AI engineer",
+    photo: media("team/team-08.webp"),
+    alt: "Portrait of the Veoc Tech AI Engineer",
     quote:
       "We build the AI features, internal tools and automations behind the interface, and make sure answer engines can find, understand and cite your product when buyers ask about your category.",
   },
@@ -263,17 +265,17 @@ export const team = [
     name: "Technical Project Manager",
     kind: "role" as const,
     role: "Scope, cadence, delivery",
-    photo: media("veoc-team-tpm.jpg"),
-    alt: "",
+    photo: media("team/team-05.webp"),
+    alt: "Portrait of the Veoc Tech Technical Project Manager",
     quote:
       "We turn an audit into a plan a team can actually ship: what goes first, who owns it, when it lands and how we will know it worked. You always know what is in flight and what is next.",
   },
   {
-    name: "Design Engineer",
+    name: "Senior Product Engineer",
     kind: "role" as const,
     role: "Design and build, together",
-    photo: media("veoc-team-de.jpg"),
-    alt: "",
+    photo: media("team/team-01.webp"),
+    alt: "Portrait of the Veoc Tech Senior Product Engineer",
     quote:
       "The people who design the page also build it. That removes the handoff where intent gets lost, and it means performance, accessibility and conversion are decided in the same place, at the same time.",
   },

@@ -23,7 +23,23 @@ export function ArticleHero({ article }: { article: Article }) {
           <dl className="flex gap-[30px]">
             <div className="flex flex-col gap-1.5">
               <dt className="font-mono text-tag text-ink/60 uppercase">{articlesPage.authorLabel}</dt>
-              <dd className="text-small leading-[1.4]">{article.author}</dd>
+              <dd className="flex items-center gap-2.5 text-small leading-[1.4]">
+                {article.authorPhoto && (
+                  <span className="relative size-9 shrink-0 overflow-hidden rounded-full bg-ink/10">
+                    <Image
+                      src={article.authorPhoto}
+                      alt=""
+                      fill
+                      sizes="36px"
+                      className="object-cover object-[50%_12%]"
+                    />
+                  </span>
+                )}
+                <span className="flex flex-col">
+                  {article.author}
+                  {article.authorRole && <span className="text-caption font-light text-ink/60">{article.authorRole}</span>}
+                </span>
+              </dd>
             </div>
             <div className="flex flex-col gap-1.5">
               <dt className="font-mono text-tag text-ink/60 uppercase">{articlesPage.publishedLabel}</dt>

@@ -19,7 +19,7 @@ export function Collective() {
       <ul className="grid gap-3.5 md:grid-cols-2 lg:grid-cols-4">
         {team.map((member, i) => (
           <Reveal as="li" key={member.name} variant="slideLeft" delay={i * 0.1}>
-            <TeamCard member={member} />
+            <TeamCard member={{ ...member, photo: member.cardPhoto ?? member.photo }} />
           </Reveal>
         ))}
       </ul>

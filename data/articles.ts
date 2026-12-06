@@ -1,3 +1,4 @@
+import { teamMembers } from "./about";
 import { media } from "./site";
 
 /** Inline run of rich text */
@@ -15,6 +16,9 @@ export type Article = {
   seoTitle: string;
   excerpt: string;
   author: string;
+  /** Title and portrait of the team member the piece is credited to (from `teamMembers` in data/about.ts) */
+  authorRole?: string;
+  authorPhoto?: string;
   image: string;
   /** ISO date (YYYY-MM-DD) */
   date: string;
@@ -24,6 +28,12 @@ export type Article = {
   pullQuote: string;
   body: ArticleBlock[];
 };
+
+/** Credits an article to a team member by title: their role and portrait. */
+const byline = (role: string) => ({
+  authorRole: role,
+  authorPhoto: teamMembers.find((m) => m.role === role)?.photo,
+});
 
 /** Copy for the articles index and the shared parts of the detail template. */
 export const articlesPage = {
@@ -44,6 +54,7 @@ export const articles: Article[] = [
     seoTitle: "What a Website Conversion Audit Should Cover",
     excerpt: "A useful audit is not a list of opinions about your homepage. Here is what it should examine and what you should own when it ends.",
     author: "Veoc Tech Strategy",
+    ...byline("Creative Director"),
     image: media("work/audit-agent-reports.jpg"),
     date: "2026-11-10",
     intro: "Most teams commission a website audit when a number stops moving: demo requests flatten, trial signups stall, paid traffic gets more expensive without converting any better. The audit that helps is the one that explains why, in order of impact, and leaves you with work you can schedule on Monday.",
@@ -120,6 +131,7 @@ export const articles: Article[] = [
     seoTitle: "AEO vs SEO: Getting Cited by Answer Engines",
     excerpt: "Answer engines change how buyers research software. The work that earns citations overlaps with good SEO more than most teams expect.",
     author: "Veoc Tech Search",
+    ...byline("AI Engineer"),
     image: media("work/ask-bright-chat.jpg"),
     date: "2026-10-27",
     intro: "Buyers now ask answer engines such as ChatGPT or Perplexity to shortlist tools, compare vendors and explain categories before they ever open a results page. That does not make search optimization obsolete. It means your content has a second audience: systems that read, summarize and decide whether to cite you.",
@@ -202,6 +214,7 @@ export const articles: Article[] = [
     seoTitle: "Design Engineering: Why Designers Should Ship",
     excerpt: "The handoff between design and development is where conversion work loses its detail. Design engineering removes the handoff.",
     author: "Veoc Tech Design Engineering",
+    ...byline("Senior Product Engineer"),
     image: media("work/verdant-services.jpg"),
     date: "2026-10-13",
     intro: "A marketing site is usually designed by one group and built by another, with a file and a meeting in between. Every decision that does not survive that crossing costs something: a hover state, a loading sequence, the spacing that made a pricing table readable. Design engineering is the practice of closing that gap.",
@@ -280,6 +293,7 @@ export const articles: Article[] = [
     seoTitle: "Retention Is a UI Problem: Reworking Live UX",
     excerpt: "Churn is often blamed on pricing or missing features. Much of it starts in an interface that makes the valuable thing hard to repeat.",
     author: "Veoc Tech Product",
+    ...byline("Senior Digital Designer"),
     image: media("work/countersign-inspector.jpg"),
     date: "2026-09-29",
     intro: "Users stay with a product when returning to it is easy and rewarding, and they drift when it is not. That makes retention a design concern as much as a commercial one. The difficulty is that a live product has habits built into it, and a rework that ignores them can cost more users than it keeps.",
@@ -359,6 +373,7 @@ export const articles: Article[] = [
     seoTitle: "A SWOT Framework for Testing New Messaging",
     excerpt: "SWOT has a reputation as a workshop exercise. Used rigorously, it is a fast way to find positioning your competitors have left open.",
     author: "Veoc Tech Strategy",
+    ...byline("Creative Director"),
     image: media("work/lentisca-pantry.jpg"),
     date: "2026-09-08",
     intro: "In a crowded software category, most homepages make the same three promises in slightly different words. Standing out is less about inventing a new claim than about finding a true one nobody else is making. A disciplined SWOT analysis of the market, followed by real testing, is a reliable way to find it.",
@@ -436,6 +451,7 @@ export const articles: Article[] = [
     seoTitle: "A Release Cadence for Your Marketing Site",
     excerpt: "Your product ships every week while your website changes twice a year. A simple cadence closes that gap, especially around launches.",
     author: "Veoc Tech GTM Engineering",
+    ...byline("Junior GTM Engineer"),
     image: media("work/sable-release.jpg"),
     date: "2026-08-18",
     intro: "Most software teams release product updates continuously and treat the marketing site as a project that gets redone every couple of years. In between, the site drifts away from what the product does and what customers say about it. Running the website on a release cadence of its own fixes that.",

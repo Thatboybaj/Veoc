@@ -29,9 +29,23 @@ export function ArticleCard({ article, flip = false }: { article: Article; flip?
           <p className="max-w-[380px] text-small font-light">{article.excerpt}</p>
         </div>
         <div className="flex items-center justify-between">
-          <p className="flex flex-col gap-1.5">
-            <span className="text-small leading-[1.4]">Written by</span>
-            <span className="text-caption font-light">{article.author}</span>
+          <p className="flex items-center gap-3">
+            {article.authorPhoto && (
+              <span className="relative size-11 shrink-0 overflow-hidden rounded-full bg-ink/10">
+                <Image
+                  src={article.authorPhoto}
+                  alt=""
+                  fill
+                  sizes="44px"
+                  className="object-cover object-[50%_12%]"
+                />
+              </span>
+            )}
+            <span className="flex flex-col gap-1.5">
+              <span className="text-small leading-[1.4]">Written by</span>
+              <span className="text-caption font-light">{article.author}</span>
+              {article.authorRole && <span className="text-caption font-light text-ink/60">{article.authorRole}</span>}
+            </span>
           </p>
           <span className="flex size-[49px] items-center justify-center rounded-full bg-ink text-paper transition-transform duration-300 ease-out-soft group-hover:rotate-45">
             <ArrowUpRightIcon aria-hidden size={18} />

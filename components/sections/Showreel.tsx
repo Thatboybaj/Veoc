@@ -8,7 +8,7 @@ import { LogoMark } from "../ui/LogoMark";
 import { Reveal } from "../ui/Reveal";
 
 /** Full-bleed poster. The play button opens the Vimeo VSL in a native <dialog>. */
-export function Showreel() {
+export function Showreel({ poster = showreel.poster }: { poster?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -23,7 +23,7 @@ export function Showreel() {
       {/* Rounded edge of the light section above */}
       <div aria-hidden className="absolute inset-x-0 top-0 z-[9] h-5 rounded-b-2xl bg-paper" />
       <Image
-        src={showreel.poster}
+        src={poster}
         alt=""
         fill
         sizes="100vw"

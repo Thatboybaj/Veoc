@@ -6,7 +6,7 @@ import { Capabilities } from "@/components/sections/Capabilities";
 import { Vision } from "@/components/sections/Vision";
 import { Stack } from "@/components/sections/Stack";
 import { Experiences } from "@/components/sections/Experiences";
-import { Showreel } from "@/components/sections/Showreel";
+import { ShowreelSection } from "@/components/sections/ShowreelSection";
 import { Process } from "@/components/sections/Process";
 import { Collective } from "@/components/sections/Collective";
 import { Pricing } from "@/components/sections/Pricing";
@@ -38,7 +38,7 @@ export default function Home() {
       </section>
 
       <Experiences />
-      <Showreel />
+      <ShowreelSection />
 
       <section className="bg-paper">
         <div className="flex flex-col gap-[160px] rounded-b-2xl bg-ink px-gutter pt-[150px] pb-[130px] text-paper lg:gap-[250px] lg:pt-[250px] lg:pb-[200px]">

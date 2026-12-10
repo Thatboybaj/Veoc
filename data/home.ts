@@ -189,10 +189,15 @@ export const experiences = {
 };
 
 export const showreel = {
-  body: "A short reel of sites and products we have designed and shipped, from AI tools and fintech to brand launches.",
-  duration: "6 projects, 40s",
+  body: "A short video on how we audit, design and ship websites and products for software teams.",
+  duration: "Watch the video",
   title: "Conversion by Design.",
   poster: media("work/countersign-cover.jpg"),
+  /** Vimeo VSL played in the dialog. Swap the id to change the video. */
+  video: {
+    title: "Veoc Tech VSL",
+    src: "https://player.vimeo.com/video/1253760400?autopause=0&player_id=0&app_id=58479&autoplay=1",
+  },
 };
 
 export const process = {
